@@ -1,0 +1,1938 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#071F1A">
+<meta name="robots" content="noindex, nofollow">
+<meta name="description" content="HNI Total Wellness: platform design concept. Sample data for discussion.">
+<title>HNI Total Wellness — Platform design</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* ============ HNI Total Wellness — design system ============ */
+:root{
+  --bg:#F3F6F2; --surface:#fff; --surface-2:#F7F9F6;
+  --ink:#0C1A17; --ink-2:#44524C; --ink-3:#74817B;
+  --line:#E3E9E3; --line-2:#EEF2EE;
+  --brand:#0B6B58; --brand-d:#084C3F; --brand-50:#E7F3EF; --brand-100:#CFE8E0; --mint:#2FD6AA;
+  --accent:#F26B3A; --accent-50:#FEF0EA;
+  /* chart series (validated order) */
+  --s1:#257de0; --s2:#f47230; --s3:#00b894; --s4:#f2a600; --s5:#ee7fac;
+  /* status (reserved) */
+  --good:#0aac23; --good-t:#006c10; --warn:#fbb315; --warn-t:#8a5a00; --crit:#dc3c3d; --crit-t:#b3261e;
+  --grid:#e7e7e7; --axis:#c2c2c2;
+  --r-lg:22px; --r-md:16px; --r-sm:12px;
+  --sh-1:0 1px 2px rgba(12,26,23,.04),0 1px 1px rgba(12,26,23,.03);
+  --sh-2:0 18px 40px -18px rgba(12,26,23,.22);
+  --font:"Plus Jakarta Sans",system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans","Noto Sans Devanagari","Noto Sans Bengali","Kohinoor Devanagari","Kohinoor Bangla",sans-serif;
+  --role:var(--brand);
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{margin:0;font-family:var(--font);color:var(--ink);background:var(--bg);-webkit-font-smoothing:antialiased;font-size:14px;line-height:1.5}
+h1,h2,h3,h4,p{margin:0}
+a{color:inherit}
+button{font-family:inherit;cursor:pointer}
+.ic{flex:none;vertical-align:middle}
+.num{font-variant-numeric:tabular-nums}
+.muted{color:var(--ink-3)}
+.row{display:flex;align-items:center;gap:10px}
+.between{justify-content:space-between}
+.wrap{flex-wrap:wrap}
+.grow{flex:1;min-width:0}
+.stack{display:flex;flex-direction:column;gap:16px}
+
+/* ---------- shell ---------- */
+.shell{display:grid;grid-template-columns:264px minmax(0,1fr);min-height:100vh}
+.rail{position:sticky;top:0;height:100vh;background:#071F1A;color:#CFE2DC;padding:22px 14px 18px;display:flex;flex-direction:column;gap:6px;z-index:40;
+  background-image:radial-gradient(420px 260px at 0% 0%,rgba(47,214,170,.16),transparent 70%)}
+.brand{display:flex;gap:12px;align-items:center;text-decoration:none;padding:4px 8px 14px}
+.brand-name{display:block;font-weight:700;letter-spacing:-.01em;color:#fff;font-size:15px;line-height:1.2}
+.brand-sub{display:block;font-size:11px;color:#86ADA2;margin-top:2px}
+.rail-label{font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:#6E958A;padding:10px 12px 6px;font-weight:600}
+.nav{display:flex;flex-direction:column;gap:2px}
+.nav a{display:flex;align-items:center;gap:12px;padding:10px 12px;border-radius:12px;color:#B5CEC6;text-decoration:none;font-weight:500;font-size:13.5px;transition:background .15s,color .15s}
+.nav a:hover{background:rgba(255,255,255,.05);color:#fff}
+.nav a.active{background:rgba(255,255,255,.1);color:#fff;box-shadow:inset 0 0 0 1px rgba(255,255,255,.06)}
+.nav a .nav-ic{width:30px;height:30px;border-radius:9px;display:grid;place-items:center;background:rgba(255,255,255,.06);color:#9CC4B9}
+.nav a.active .nav-ic{background:var(--c);color:#fff}
+.nav a small{display:block;font-size:10.5px;color:#7FA79B;font-weight:400;margin-top:1px}
+.rail-foot{margin-top:auto;font-size:11px;color:#7FA79B;padding:12px;border-radius:14px;background:rgba(255,255,255,.04);display:flex;flex-direction:column;gap:6px;line-height:1.45}
+.pill-note{align-self:flex-start;font-size:10px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#071F1A;background:var(--mint);padding:3px 8px;border-radius:99px}
+main{min-width:0;padding:28px 34px 72px;outline:none}
+.view{animation:rise .35s ease both;max-width:1320px;margin:0 auto}
+@keyframes rise{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+
+/* ---------- view header ---------- */
+.vh{display:flex;justify-content:space-between;align-items:flex-end;gap:18px;flex-wrap:wrap;margin-bottom:18px}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:11.5px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;color:var(--role)}
+.eyebrow i{width:8px;height:8px;border-radius:99px;background:var(--role);display:inline-block}
+.vh h1{font-size:clamp(24px,3vw,32px);font-weight:800;letter-spacing:-.025em;line-height:1.15;margin-top:6px}
+.view-foot{margin-top:28px;padding-top:14px;border-top:1px solid var(--line);display:flex;flex-wrap:wrap;gap:4px 10px;align-items:baseline;font-size:12px;color:var(--ink-3)}
+.view-foot b{font-size:10.5px;letter-spacing:.09em;text-transform:uppercase;color:var(--ink-2)}
+.vh .sub{color:var(--ink-3);margin-top:4px;font-size:13.5px}
+.vh-actions{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.tabs{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;margin:0 -2px 18px;padding:2px}
+.tabs::-webkit-scrollbar{display:none}
+.tabs a{white-space:nowrap;text-decoration:none;font-size:13px;font-weight:600;color:var(--ink-2);padding:8px 14px;border-radius:99px;background:var(--surface);border:1px solid var(--line)}
+.tabs a:first-child{background:var(--ink);color:#fff;border-color:var(--ink)}
+.sec{scroll-margin-top:90px;margin-top:26px}
+.sec-h{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin-bottom:12px;flex-wrap:wrap}
+.sec-h h2{font-size:18px;font-weight:750;letter-spacing:-.015em}
+.sec-h p{color:var(--ink-3);font-size:13px}
+
+/* ---------- primitives ---------- */
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r-lg);padding:20px;box-shadow:var(--sh-1);min-width:0}
+.card-h{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;margin-bottom:12px}
+.card h3{font-size:15px;font-weight:700;letter-spacing:-.01em}
+.card .sub{color:var(--ink-3);font-size:12.5px;margin-top:2px}
+.grid{display:grid;gap:16px;grid-template-columns:repeat(12,minmax(0,1fr))}
+.s2{grid-column:span 2}.s3{grid-column:span 3}.s4{grid-column:span 4}.s5{grid-column:span 5}.s6{grid-column:span 6}.s7{grid-column:span 7}.s8{grid-column:span 8}.s9{grid-column:span 9}.s12{grid-column:span 12}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:1px solid transparent;border-radius:12px;padding:10px 16px;font-weight:650;font-size:13.5px;background:var(--brand);color:#fff;text-decoration:none;transition:transform .12s,box-shadow .12s,background .12s;white-space:nowrap}
+.btn:hover{background:var(--brand-d)}
+.btn:active{transform:scale(.98)}
+.btn.ghost{background:var(--surface);color:var(--ink);border-color:var(--line)}
+.btn.ghost:hover{background:var(--surface-2)}
+.btn.soft{background:var(--brand-50);color:var(--brand-d)}
+.btn.danger{background:#fff;color:var(--crit-t);border-color:#f1c9c7}
+.btn.sm{padding:7px 12px;font-size:12.5px;border-radius:10px}
+.btn.xs{padding:5px 10px;font-size:11.5px;border-radius:9px;font-weight:600}
+.btn.lg{padding:14px 22px;font-size:15px;border-radius:14px}
+.btn:focus-visible,.tabs a:focus-visible,.nav a:focus-visible{outline:2px solid var(--mint);outline-offset:2px}
+.chip{display:inline-flex;align-items:center;gap:6px;padding:4px 10px;border-radius:99px;font-size:11.5px;font-weight:600;background:var(--line-2);color:var(--ink-2);white-space:nowrap}
+.chip.brand{background:var(--brand-50);color:var(--brand-d)}
+.chip.good{background:#E6F6E8;color:var(--good-t)}
+.chip.warn{background:#FFF4D6;color:var(--warn-t)}
+.chip.crit{background:#FCE9E8;color:var(--crit-t)}
+.chip.info{background:#E6F0FC;color:#17539c}
+.chip.accent{background:var(--accent-50);color:#a8401a}
+.chip.dark{background:var(--ink);color:#fff}
+.chip.line{background:transparent;border:1px solid var(--line)}
+.dot{width:7px;height:7px;border-radius:99px;background:currentColor;flex:none}
+.live{position:relative}
+.live::after{content:"";position:absolute;inset:-3px;border-radius:99px;border:2px solid currentColor;opacity:.5;animation:ping 1.6s ease-out infinite}
+@keyframes ping{from{transform:scale(.6);opacity:.7}to{transform:scale(1.9);opacity:0}}
+.av{width:34px;height:34px;border-radius:99px;display:grid;place-items:center;font-size:12px;font-weight:700;color:#fff;background:var(--brand);flex:none;letter-spacing:.02em}
+.av.sm{width:26px;height:26px;font-size:10px}
+.av.lg{width:46px;height:46px;font-size:15px}
+.select{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line);background:var(--surface);border-radius:12px;padding:9px 12px;font-size:13px;font-weight:600;color:var(--ink-2)}
+select.select{appearance:none;font-family:inherit;padding-right:30px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%2374817B' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 10px center}
+.note{font-size:12px;color:var(--ink-3);display:flex;gap:8px;align-items:flex-start}
+.note .ic{margin-top:2px}
+
+/* KPI tiles */
+.kpis{display:grid;gap:14px;grid-template-columns:repeat(6,minmax(0,1fr))}
+.kpi{padding:16px 16px 14px;border-radius:18px}
+.kpi-top{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.kpi-l{font-size:12px;color:var(--ink-3);font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.kpi-ic{width:28px;height:28px;border-radius:9px;background:var(--surface-2);display:grid;place-items:center;color:var(--ink-2)}
+.kpi-v{font-size:26px;font-weight:750;letter-spacing:-.03em;line-height:1.15;margin-top:8px}
+.kpi-v small{font-size:13px;font-weight:600;color:var(--ink-3);letter-spacing:0}
+.kpi-b{display:flex;align-items:flex-end;gap:6px;margin-top:6px;min-height:30px;font-size:11.5px;color:var(--ink-3);line-height:1.35}
+.kpi-b .spark{margin-left:auto;flex:none}
+.kpi-d{display:flex;flex-direction:column;min-width:0}
+.kpi-d span{white-space:nowrap}
+.delta{font-weight:700;display:inline-flex;gap:3px;align-items:center;white-space:nowrap}
+.delta.good{color:var(--good-t)}.delta.bad{color:var(--crit-t)}
+
+/* tables */
+.tbl-wrap{overflow-x:auto;margin:0 -20px -8px;padding:0 20px}
+.tbl{width:100%;border-collapse:collapse;font-size:13px;min-width:640px}
+.tbl th{text-align:left;font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-3);font-weight:700;padding:8px 10px;border-bottom:1px solid var(--line);white-space:nowrap}
+.tbl td{padding:11px 10px;border-bottom:1px solid var(--line-2);vertical-align:middle}
+.tbl tr:last-child td{border-bottom:0}
+.tbl td.r,.tbl th.r{text-align:right;font-variant-numeric:tabular-nums}
+.tbl tbody tr:hover{background:var(--surface-2)}
+.tbl .who{display:flex;align-items:center;gap:10px;min-width:0}
+.tbl .who b{display:block;font-weight:650;white-space:nowrap}
+.tbl .who div span{display:block;font-size:11.5px;color:var(--ink-3);white-space:nowrap}
+.tbl.compact{min-width:0;font-size:12.5px}
+.tbl.compact td,.tbl.compact th{padding:7px 8px}
+
+/* charts */
+.chart{position:relative;width:100%}
+.chart svg{display:block;max-width:100%;overflow:visible}
+.ax{font-size:11px;fill:#666;font-variant-numeric:tabular-nums;font-family:var(--font)}
+.lbl{font-size:11.5px;font-weight:700;fill:var(--ink);font-family:var(--font)}
+.legend{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:12px;color:var(--ink-2);margin-bottom:8px}
+.lg{display:inline-flex;align-items:center;gap:7px}
+.lg i{width:10px;height:10px;border-radius:3px;display:inline-block;flex:none}
+.lg b{font-weight:700;color:var(--ink);font-variant-numeric:tabular-nums}
+.tt{position:fixed;z-index:100;pointer-events:none;background:#0C1A17;color:#fff;border-radius:12px;padding:10px 12px;font-size:12px;box-shadow:0 12px 30px -8px rgba(0,0,0,.4);opacity:0;transform:translateY(4px);transition:opacity .12s,transform .12s;min-width:150px;left:0;top:0}
+.tt.on{opacity:1;transform:none}
+.tt-h{font-weight:700;margin-bottom:6px;color:#BFD6CF;font-size:11px;letter-spacing:.04em;text-transform:uppercase}
+.tt-row{display:flex;align-items:center;gap:8px;padding:2px 0;white-space:nowrap}
+.tt-row i{width:9px;height:9px;border-radius:3px;flex:none}
+.tt-row b{margin-left:auto;padding-left:16px;font-variant-numeric:tabular-nums}
+.tt-total{border-top:1px solid rgba(255,255,255,.14);margin-top:5px;padding-top:6px;color:#BFD6CF}
+.hbars{display:flex;flex-direction:column;gap:11px}
+.hb{display:grid;grid-template-columns:128px minmax(0,1fr);align-items:center;gap:10px;font-size:12.5px}
+.hb-l{color:var(--ink-2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hb-t{display:flex;align-items:center;gap:8px}
+.hb-b{height:14px;border-radius:0 4px 4px 0;min-width:3px;transition:filter .12s}
+.hb:hover .hb-b{filter:brightness(.9)}
+.hb-v{font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}
+.seg{display:flex;gap:2px;height:28px;width:100%}
+.seg-p{border-radius:4px;display:flex;align-items:center;padding-left:8px;font-size:11.5px;font-weight:700;min-width:4px;overflow:visible;white-space:nowrap;transition:filter .12s}
+.seg-p:hover{filter:brightness(.93)}
+.seg + .legend{margin-top:12px;margin-bottom:0}
+
+/* ---------- blueprint ---------- */
+.hero{border-radius:30px;padding:clamp(24px,4vw,46px);color:#fff;position:relative;overflow:hidden;
+  background:radial-gradient(900px 420px at 88% -12%,rgba(47,214,170,.32),transparent 62%),radial-gradient(620px 320px at -4% 112%,rgba(242,107,58,.26),transparent 60%),linear-gradient(135deg,#051C17,#0A3A30 58%,#0C4B3D)}
+.hero::after{content:"";position:absolute;inset:0;background-image:radial-gradient(rgba(255,255,255,.07) 1px,transparent 1px);background-size:22px 22px;mask-image:linear-gradient(120deg,transparent 30%,#000 100%);-webkit-mask-image:linear-gradient(120deg,transparent 30%,#000 100%);pointer-events:none}
+.hero-grid{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.9fr);gap:36px;align-items:center;position:relative;z-index:1}
+.hero .eyebrow{color:var(--mint)}
+.hero h1{font-size:clamp(30px,4.6vw,54px);font-weight:800;letter-spacing:-.035em;line-height:1.04;margin:14px 0 16px}
+.hero h1 em{font-style:normal;background:linear-gradient(90deg,#7DF0CF,#F9B38F);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p{color:#C4DDD5;font-size:15.5px;max-width:56ch;line-height:1.6}
+.hero-chips{display:flex;flex-wrap:wrap;gap:8px;margin:22px 0 26px}
+.hero-chips span{display:inline-flex;align-items:center;gap:7px;padding:7px 12px;border-radius:99px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.12);font-size:12.5px;font-weight:600;color:#E6F3EF;backdrop-filter:blur(6px)}
+.hero .btn{background:#fff;color:#062A22}
+.hero .btn:hover{background:#E9F6F2}
+.hero .btn.ghost{background:rgba(255,255,255,.08);color:#fff;border-color:rgba(255,255,255,.2)}
+.role-tiles{display:flex;flex-direction:column;gap:8px}
+.role-tile{display:flex;align-items:center;gap:12px;padding:12px 14px;border-radius:16px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.11);text-decoration:none;color:#fff;backdrop-filter:blur(8px);transition:transform .15s,background .15s}
+.role-tile:hover{background:rgba(255,255,255,.13);transform:translateX(4px)}
+.role-tile .rt-ic{width:38px;height:38px;border-radius:12px;display:grid;place-items:center;background:var(--c);flex:none}
+.role-tile b{display:block;font-size:14px;font-weight:700}
+.role-tile span{display:block;font-size:12px;color:#B6D2C9}
+.role-tile .ic.go{margin-left:auto;color:#8FB8AC}
+.bp-sec{margin-top:44px;scroll-margin-top:90px}
+.bp-h{max-width:70ch;margin-bottom:18px}
+.bp-h .kicker{font-size:11.5px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--brand)}
+.bp-h h2{font-size:clamp(21px,2.6vw,28px);font-weight:800;letter-spacing:-.025em;margin:6px 0 6px;line-height:1.2}
+.bp-h p{color:var(--ink-2);font-size:14.5px}
+.mods{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.mod{position:relative;overflow:hidden}
+.mod-ic{width:42px;height:42px;border-radius:13px;display:grid;place-items:center;color:#fff;margin-bottom:12px}
+.mod h3{font-size:16px}
+.mod .role-line{font-size:12px;font-weight:700;color:var(--ink-3);letter-spacing:.04em;text-transform:uppercase;margin:2px 0 8px}
+.mod p{color:var(--ink-2);font-size:13.5px}
+.core-band{margin-top:14px;border-radius:var(--r-lg);padding:20px;background:linear-gradient(135deg,#0A3A30,#0C4B3D);color:#fff;display:grid;grid-template-columns:minmax(0,220px) minmax(0,1fr);gap:18px;align-items:center}
+.core-band h3{font-size:16px;font-weight:700}
+.core-band p{color:#B6D2C9;font-size:13px;margin-top:4px}
+.core-items{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
+.core-items div{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.12);border-radius:14px;padding:12px;font-size:12.5px;font-weight:600;display:flex;flex-direction:column;gap:8px;line-height:1.3}
+.chain{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:26px;position:relative}
+.node{position:relative;border-top:3px solid var(--c)}
+.node .n-top{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+.node .n-ic{width:36px;height:36px;border-radius:11px;background:var(--c);color:#fff;display:grid;place-items:center}
+.node h3{font-size:15px}
+.node ul{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:6px;font-size:13px;color:var(--ink-2)}
+.node li{display:flex;gap:8px;align-items:flex-start}
+.node li .ic{color:var(--c);margin-top:3px}
+.node .sees{margin-top:12px;padding-top:10px;border-top:1px dashed var(--line);font-size:12px;color:var(--ink-3)}
+.node .sees b{color:var(--ink-2)}
+.chain .node:not(:last-child)::after{content:attr(data-verb);position:absolute;right:-26px;top:34px;width:26px;transform:translateX(0);font-size:0;height:2px;background:var(--line)}
+.chain .node:not(:last-child)::before{content:"";position:absolute;right:-27px;top:30px;border:5px solid transparent;border-left-color:#B9C6BF;z-index:1}
+.verb{position:absolute;top:-11px;left:16px;background:var(--bg);font-size:10.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-3);padding:0 6px}
+.chain-2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:26px;margin-top:22px}
+.journeys{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.steps{list-style:none;margin:14px 0 0;padding:0;counter-reset:st;display:flex;flex-direction:column}
+.steps li{counter-increment:st;position:relative;padding:0 0 16px 40px;font-size:13.5px;color:var(--ink-2)}
+.steps li b{color:var(--ink);font-weight:650}
+.steps li::before{content:counter(st);position:absolute;left:0;top:-2px;width:26px;height:26px;border-radius:99px;background:var(--c,var(--brand));color:#fff;font-size:12px;font-weight:700;display:grid;place-items:center}
+.steps li:not(:last-child)::after{content:"";position:absolute;left:12.5px;top:26px;bottom:2px;width:1.5px;background:var(--line)}
+.steps li:last-child{padding-bottom:0}
+.pay-strip{margin-top:14px;padding:12px 14px;border-radius:14px;background:var(--surface-2);border:1px solid var(--line-2);font-size:12.5px;color:var(--ink-2);display:flex;gap:10px;align-items:center}
+.flow{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:22px}
+.flow-step{position:relative;padding:16px;border-radius:18px;background:var(--surface);border:1px solid var(--line)}
+.flow-step .f-n{font-size:11px;font-weight:700;color:var(--c-doctor,#1670C9);letter-spacing:.08em}
+.flow-step h4{font-size:14px;margin:8px 0 4px;font-weight:700}
+.flow-step p{font-size:12.5px;color:var(--ink-3)}
+.flow-step .f-ic{width:34px;height:34px;border-radius:11px;background:#E6F0FC;color:#1670C9;display:grid;place-items:center}
+.flow-step:not(:last-child)::after{content:"";position:absolute;right:-17px;top:50%;border:6px solid transparent;border-left-color:#B9C6BF;transform:translateY(-50%)}
+.svc-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.svc .svc-top{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px}
+.svc .svc-ic{width:36px;height:36px;border-radius:11px;display:grid;place-items:center;background:var(--brand-50);color:var(--brand)}
+.svc ul{list-style:none;margin:10px 0 0;padding:0}
+.svc li{display:flex;justify-content:space-between;gap:12px;padding:9px 0;border-top:1px solid var(--line-2);font-size:13px}
+.svc li span:first-child{color:var(--ink-2)}
+.svc li b{font-weight:700;white-space:nowrap;text-align:right;font-variant-numeric:tabular-nums}
+.free-band{margin-top:14px;display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:16px 18px;border-radius:var(--r-lg);border:1.5px dashed var(--brand-100);background:#F0F8F5}
+.free-band strong{margin-right:6px;font-size:14px}
+.money{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.earners{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:16px}
+.earner h3{display:flex;align-items:center;gap:10px}
+.earner ul{margin:12px 0 0;padding:0;list-style:none;display:flex;flex-direction:column;gap:8px;font-size:13px;color:var(--ink-2)}
+.earner li{display:flex;gap:8px;align-items:flex-start}
+.earner li .ic{color:var(--brand);margin-top:3px}
+.callout{margin-top:16px;border-radius:var(--r-lg);padding:18px 20px;background:var(--accent-50);border:1px solid #F9D5C5;display:grid;grid-template-columns:auto minmax(0,1fr);gap:14px;align-items:start;font-size:13.5px;color:#5c2a14}
+.callout h3{font-size:15px;color:#3d1a0a;margin-bottom:4px}
+.callout .c-ic{width:38px;height:38px;border-radius:12px;background:var(--accent);color:#fff;display:grid;place-items:center}
+.arch{display:flex;flex-direction:column;gap:8px;background:#071F1A;border-radius:26px;padding:20px;color:#fff;
+  background-image:radial-gradient(600px 300px at 100% 0%,rgba(47,214,170,.14),transparent 70%)}
+.layer{display:grid;grid-template-columns:150px minmax(0,1fr);gap:14px;align-items:stretch;padding:12px;border-radius:16px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.07)}
+.layer.new{background:rgba(47,214,170,.1);border-color:rgba(47,214,170,.3)}
+.layer-l{display:flex;flex-direction:column;justify-content:center;gap:2px}
+.layer-l b{font-size:13.5px;font-weight:700}
+.layer-l span{font-size:11px;color:#8FB8AC}
+.layer-b{display:flex;flex-wrap:wrap;gap:8px}
+.layer-b span{flex:1 1 150px;padding:9px 12px;border-radius:11px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.09);font-size:12.5px;font-weight:600;color:#E3F1EC;line-height:1.3}
+.layer-b span small{display:block;font-weight:400;color:#93BBAF;font-size:11px;margin-top:1px}
+.layer.new .layer-b span{background:rgba(47,214,170,.14);border-color:rgba(47,214,170,.28)}
+.arch-ext{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:6px 4px 0;font-size:12px;color:#8FB8AC}
+.arch-ext span{padding:5px 10px;border-radius:99px;border:1px dashed rgba(255,255,255,.22);color:#D5E8E2}
+.principles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:16px}
+.principles .card{padding:16px}
+.principles h3{font-size:14px;margin:10px 0 4px}
+.principles p{font-size:12.5px;color:var(--ink-3)}
+.p-ic{width:34px;height:34px;border-radius:11px;background:var(--brand-50);color:var(--brand);display:grid;place-items:center}
+.guards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.guard{display:flex;gap:12px;padding:14px 16px;border-radius:16px;background:var(--surface);border:1px solid var(--line);font-size:13px;color:var(--ink-2)}
+.guard b{display:block;color:var(--ink);font-size:13.5px;margin-bottom:2px}
+.guard .ic{color:var(--brand);margin-top:2px}
+.phases{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.phase .ph-n{display:inline-flex;font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding:4px 10px;border-radius:99px;background:var(--ink);color:#fff}
+.phase h3{font-size:16px;margin:12px 0 10px}
+.phase ul{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:7px;font-size:13px;color:var(--ink-2)}
+.phase li{display:flex;gap:8px}
+.phase li .ic{color:var(--brand);margin-top:3px}
+
+.rec-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:16px}
+.bucket h3{display:flex;align-items:center;gap:8px}
+.bucket .wave{margin:14px 0 10px;padding:12px 14px;border-radius:14px;background:var(--surface-2);border:1px solid var(--line-2)}
+.bucket .wave svg{display:block}
+.bucket .tx{font-size:13.5px;color:var(--ink-2);line-height:1.7}
+.bucket ul{margin:12px 0 0;padding:0;list-style:none;display:flex;flex-direction:column;gap:7px;font-size:13px;color:var(--ink-2)}
+.bucket li{display:flex;gap:8px;align-items:flex-start}
+.bucket li .ic{color:var(--brand);margin-top:3px}
+mark.pii{background:#FDE3D7;color:#8a3413;border-radius:5px;padding:1px 5px;font-weight:600}
+mark.msk{background:#0C1A17;color:#fff;border-radius:5px;padding:1px 6px;font-size:11px;font-weight:700;letter-spacing:.06em}
+
+/* ---------- admin ---------- */
+.ops{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.op{padding:12px;border-radius:14px;background:var(--surface-2);border:1px solid var(--line-2)}
+.op b{display:block;font-size:22px;font-weight:750;letter-spacing:-.02em;line-height:1.1}
+.op span{font-size:11.5px;color:var(--ink-3);font-weight:600}
+.meter{height:8px;border-radius:99px;background:#d7e6f8;overflow:hidden}
+.meter i{display:block;height:100%;border-radius:99px;background:var(--s1)}
+.lang-rows{display:flex;flex-direction:column;gap:9px;margin-top:14px}
+.lang-row{display:grid;grid-template-columns:70px minmax(0,1fr) 30px;gap:10px;align-items:center;font-size:12px;color:var(--ink-2)}
+.lang-row b{text-align:right;font-variant-numeric:tabular-nums}
+.verify{display:flex;flex-direction:column}
+.vf{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:12px;align-items:center;padding:13px 0;border-top:1px solid var(--line-2)}
+.vf:first-child{border-top:0;padding-top:2px}
+.vf b{font-weight:650}
+.vf .meta{font-size:12px;color:var(--ink-3)}
+.vf .docs{display:flex;flex-wrap:wrap;gap:5px;margin-top:6px}
+.rule-tbl{margin-top:14px}
+.payouts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.po{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:12px;align-items:center;padding:12px 14px;border-radius:14px;background:var(--surface-2);border:1px solid var(--line-2)}
+.po .po-ic{width:34px;height:34px;border-radius:11px;background:#fff;border:1px solid var(--line);display:grid;place-items:center;color:var(--ink-2)}
+.po b{font-weight:650}
+.po span{font-size:12px;color:var(--ink-3);display:block}
+.po strong{font-size:15px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.nw{white-space:nowrap}
+
+/* ---------- NGO map ---------- */
+.card.map-card{padding:0;overflow:hidden;display:grid;grid-template-columns:minmax(0,1fr) 320px}
+.map{position:relative;aspect-ratio:800/520;background:#EAF0E8;min-height:280px;overflow:hidden}
+.map svg.base{position:absolute;inset:0;width:100%;height:100%}
+.pin{position:absolute;transform:translate(-50%,-50%);width:34px;height:34px;border-radius:99px;border:3px solid #fff;display:grid;place-items:center;font-size:11px;font-weight:800;color:#fff;background:var(--pc);box-shadow:0 6px 14px -4px rgba(0,0,0,.35);cursor:pointer;padding:0;z-index:2;transition:transform .15s}
+.pin::before{content:"";position:absolute;inset:-9px;border-radius:99px;background:var(--pc);opacity:.22;z-index:-1;animation:pulse 2s ease-out infinite}
+.pin.off::before{display:none}
+.pin.sel{transform:translate(-50%,-50%) scale(1.18);z-index:3;box-shadow:0 0 0 3px var(--pc),0 10px 20px -6px rgba(0,0,0,.4)}
+@keyframes pulse{0%{transform:scale(.7);opacity:.35}100%{transform:scale(1.7);opacity:0}}
+.map-badge{position:absolute;left:14px;top:14px;z-index:4;display:flex;gap:8px}
+.map-legend{position:absolute;left:14px;bottom:14px;z-index:4;background:rgba(255,255,255,.92);backdrop-filter:blur(8px);border-radius:12px;padding:8px 12px;display:flex;gap:12px;flex-wrap:wrap;font-size:11.5px;font-weight:600;color:var(--ink-2);border:1px solid var(--line)}
+.map-legend i{width:9px;height:9px;border-radius:99px;display:inline-block;margin-right:5px}
+.ag-detail{margin:14px 14px 4px;background:#F1F1FC;border:1px solid #DCDCF6;border-radius:16px;padding:14px;font-size:12.5px}
+.ag-detail h4{font-size:14px;font-weight:700}
+.pop-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:10px}
+.pop-grid div{background:#fff;border-radius:10px;padding:7px 6px;text-align:center}
+.pop-grid b{display:block;font-size:13.5px;font-weight:750;white-space:nowrap}
+.pop-grid span{font-size:10px;color:var(--ink-3);display:block;line-height:1.2}
+.ag-list{border-left:1px solid var(--line);display:flex;flex-direction:column;min-height:0}
+.ag-list-h{padding:16px 16px 10px;display:flex;justify-content:space-between;align-items:center}
+.ag-rows{overflow:auto;flex:1}
+.ag{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:10px;align-items:center;padding:11px 16px;border-top:1px solid var(--line-2);cursor:pointer;background:none;border-left:0;border-right:0;border-bottom:0;width:100%;text-align:left;font-size:13px;color:inherit}
+.ag:hover{background:var(--surface-2)}
+.ag.sel{background:#EEEEFB}
+.ag>span:not(.av){display:block;min-width:0}
+.ag b{display:block;font-weight:650;font-size:13px;color:var(--ink)}
+.ag>span>span{display:block;font-size:11.5px;color:var(--ink-3)}
+.ag .st{font-size:11px;font-weight:700;display:inline-flex;align-items:center;gap:5px;color:var(--ink-2)}
+.ag .st i{width:8px;height:8px;border-radius:99px;display:inline-block}
+.form{display:flex;flex-direction:column;gap:10px}
+.field{display:flex;flex-direction:column;gap:4px;font-size:11.5px;font-weight:600;color:var(--ink-3)}
+.field .inp{border:1px solid var(--line);border-radius:11px;padding:9px 12px;font-size:13.5px;color:var(--ink);background:var(--surface-2);font-weight:500;display:flex;justify-content:space-between;align-items:center;gap:8px}
+.toggle{width:36px;height:21px;border-radius:99px;background:var(--brand);position:relative;flex:none}
+.toggle::after{content:"";position:absolute;right:2.5px;top:2.5px;width:16px;height:16px;border-radius:99px;background:#fff}
+
+/* ---------- phones ---------- */
+.brief{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:22px}
+.brief span{display:inline-flex;align-items:center;gap:8px;padding:8px 13px;border-radius:99px;background:var(--surface);border:1px solid var(--line);font-size:12.5px;font-weight:600;color:var(--ink-2)}
+.brief span .ic{color:var(--role)}
+.phones{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:26px 18px;align-items:start}
+.ph-wrap{display:flex;flex-direction:column;align-items:center;gap:14px}
+.ph-cap{text-align:center;max-width:270px}
+.ph-cap b{display:block;font-size:14px;font-weight:700}
+.ph-cap span{font-size:12.5px;color:var(--ink-3)}
+.phone{width:100%;max-width:292px;height:620px;border-radius:42px;background:#0A1512;padding:9px;box-shadow:0 34px 60px -26px rgba(7,31,26,.5),inset 0 0 0 1.5px #25352f;position:relative}
+.phone::before{content:"";position:absolute;top:17px;left:50%;transform:translateX(-50%);width:78px;height:20px;background:#0A1512;border-radius:99px;z-index:6}
+.screen{border-radius:34px;background:#F4F7F3;height:100%;overflow:hidden;display:flex;flex-direction:column;position:relative;font-size:12px;line-height:1.4}
+.sbar{height:40px;flex:none;display:flex;justify-content:space-between;align-items:center;padding:6px 22px 0;font-size:11px;font-weight:700}
+.sbar .sb-r{display:flex;gap:4px;align-items:center}
+.sbar .sig{display:inline-flex;gap:1.5px;align-items:flex-end}
+.sbar .sig i{width:2.5px;background:currentColor;border-radius:1px}
+.sbar .bat{width:20px;height:10px;border:1.5px solid currentColor;border-radius:3px;position:relative;opacity:.9}
+.sbar .bat::after{content:"";position:absolute;inset:1px;right:5px;background:currentColor;border-radius:1px}
+.sbody{flex:1;overflow-y:auto;padding:4px 14px 14px;scrollbar-width:none;display:flex;flex-direction:column;gap:10px}
+.sbody::-webkit-scrollbar{display:none}
+.sbody>*{flex-shrink:0}
+.tabbar{flex:none;display:flex;justify-content:space-around;padding:8px 6px 14px;background:#fff;border-top:1px solid var(--line);font-size:9.5px;font-weight:600;color:#93A099}
+.tabbar span{display:flex;flex-direction:column;align-items:center;gap:3px}
+.tabbar .on{color:var(--role)}
+.p-head{display:flex;align-items:center;gap:10px}
+.p-head b{display:block;font-size:14px;font-weight:750;letter-spacing:-.01em}
+.p-head small{display:block;font-size:10.5px;color:var(--ink-3)}
+.p-bell{margin-left:auto;width:32px;height:32px;border-radius:99px;background:#fff;border:1px solid var(--line);display:grid;place-items:center;position:relative}
+.p-bell::after{content:"";position:absolute;top:7px;right:8px;width:7px;height:7px;border-radius:99px;background:var(--accent);border:1.5px solid #fff}
+.p-title{display:flex;align-items:center;gap:8px;font-size:15px;font-weight:750;letter-spacing:-.01em}
+.p-title .back{width:28px;height:28px;border-radius:99px;background:#fff;border:1px solid var(--line);display:grid;place-items:center}
+.p-card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:12px}
+.p-hero{border-radius:18px;padding:14px;color:#fff;background:linear-gradient(135deg,var(--h1,#0A3A30),var(--h2,#0E6B58));position:relative;overflow:hidden}
+.p-hero::after{content:"";position:absolute;right:-30px;top:-30px;width:120px;height:120px;border-radius:99px;background:rgba(255,255,255,.1)}
+.p-hero small{font-size:10.5px;color:rgba(255,255,255,.75);font-weight:600;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.p-hero b.big{display:block;font-size:22px;font-weight:800;letter-spacing:-.02em;line-height:1.15}
+.p-prog{height:6px;border-radius:99px;background:rgba(255,255,255,.22);margin:9px 0 7px;overflow:hidden}
+.p-prog i{display:block;height:100%;background:#fff;border-radius:99px}
+.p-cta{display:flex;align-items:center;gap:12px;padding:13px 14px;border-radius:18px;background:var(--role);color:#fff;box-shadow:0 14px 24px -14px var(--role)}
+.p-cta .c-ic{width:38px;height:38px;border-radius:12px;background:rgba(255,255,255,.2);display:grid;place-items:center;flex:none}
+.p-cta b{display:block;font-size:13px;font-weight:750;white-space:nowrap}
+.p-cta span{font-size:10.5px;opacity:.85;white-space:nowrap}
+.p-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.p-grid.four{grid-template-columns:repeat(4,1fr);gap:6px}
+.p-tile{background:#fff;border:1px solid var(--line);border-radius:14px;padding:8px 3px 7px;display:flex;flex-direction:column;align-items:center;gap:5px;white-space:nowrap;font-size:10px;font-weight:650;text-align:center;line-height:1.2;color:var(--ink-2)}
+.p-tile i{width:28px;height:28px;border-radius:9px;display:grid;place-items:center;background:var(--tb,#E7F3EF);color:var(--tc,#0B6B58);font-style:normal}
+.p-sec{font-size:11px;font-weight:700;color:var(--ink-3);letter-spacing:.06em;text-transform:uppercase;display:flex;justify-content:space-between;margin-top:2px}
+.p-row{display:flex;align-items:center;gap:10px;padding:9px 0;border-top:1px solid var(--line-2)}
+.p-row:first-child{border-top:0;padding-top:0}
+.p-row:last-child{padding-bottom:0}
+.p-row b{display:block;font-size:12px;font-weight:650}
+.p-row small{font-size:10.5px;color:var(--ink-3);display:block}
+.p-row .amt{margin-left:auto;text-align:right;white-space:nowrap}
+.p-row .r-ic{width:30px;height:30px;border-radius:10px;background:var(--surface-2);display:grid;place-items:center;color:var(--ink-2);flex:none}
+.p-field{display:flex;flex-direction:column;gap:3px}
+.p-field label{font-size:10px;font-weight:700;color:var(--ink-3);letter-spacing:.03em}
+.p-field div{background:#fff;border:1px solid var(--line);border-radius:11px;padding:8px 10px;font-size:12px;font-weight:600;display:flex;justify-content:space-between;align-items:center;gap:6px}
+.p-two{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.p-btn{display:flex;align-items:center;justify-content:center;gap:8px;border-radius:14px;padding:12px;background:var(--role);color:#fff;font-weight:700;font-size:13px}
+.p-btn.ghost{background:#fff;color:var(--ink);border:1px solid var(--line)}
+.p-chips{display:flex;flex-wrap:wrap;gap:5px}
+.p-chip{padding:4px 9px;border-radius:99px;font-size:10.5px;font-weight:650;background:#fff;border:1px solid var(--line);color:var(--ink-2);display:inline-flex;gap:4px;align-items:center}
+.p-chip.on{background:var(--role);border-color:var(--role);color:#fff}
+.p-check{display:flex;gap:8px;align-items:flex-start;font-size:10.5px;color:var(--ink-2)}
+.p-check i{width:16px;height:16px;border-radius:5px;background:var(--role);color:#fff;display:grid;place-items:center;flex:none;font-style:normal}
+.radar{position:relative;height:118px;display:grid;place-items:center}
+.radar i{position:absolute;width:60px;height:60px;border-radius:99px;border:2px solid var(--role);opacity:0;animation:radar 2.4s ease-out infinite}
+.radar i:nth-child(2){animation-delay:.8s}.radar i:nth-child(3){animation-delay:1.6s}
+@keyframes radar{0%{transform:scale(.6);opacity:.7}100%{transform:scale(2.3);opacity:0}}
+.radar .core{width:54px;height:54px;border-radius:99px;background:var(--role);color:#fff;display:grid;place-items:center;z-index:1;box-shadow:0 10px 20px -8px var(--role)}
+.id-card{border-radius:16px;padding:12px;background:linear-gradient(135deg,#0A3A30,#0E6B58);color:#fff;display:flex;gap:10px;align-items:center}
+.id-card .qr{background:#fff;border-radius:8px;padding:4px;flex:none;display:grid}
+.id-card small{font-size:9.5px;opacity:.75;display:block}
+.id-card b{font-size:13px;letter-spacing:.04em;display:block}
+.wk{display:flex;align-items:flex-end;gap:7px;height:46px;margin-top:6px}
+.wk div{flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;font-size:9px;color:var(--ink-3);font-weight:600;height:100%;justify-content:flex-end}
+.wk i{display:block;width:100%;max-width:16px;border-radius:4px 4px 0 0;background:#D9DEDA}
+.wk .now i{background:var(--role)}
+.strip3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:30px}
+.strip3 .card{display:flex;gap:14px;align-items:flex-start}
+.strip3 .n{width:34px;height:34px;border-radius:11px;background:var(--role);color:#fff;font-weight:800;display:grid;place-items:center;flex:none}
+.strip3 h3{font-size:14.5px}
+.strip3 p{font-size:13px;color:var(--ink-3);margin-top:3px}
+.scan-face{height:108px;border-radius:16px;background:linear-gradient(160deg,#F9E3D8,#F3CDBD);position:relative;display:grid;place-items:center;overflow:hidden}
+.scan-face::after{content:"";position:absolute;left:10%;right:10%;height:2px;background:linear-gradient(90deg,transparent,#fff,transparent);box-shadow:0 0 14px 3px rgba(255,255,255,.8);animation:scanl 2.6s ease-in-out infinite}
+@keyframes scanl{0%,100%{top:14%}50%{top:84%}}
+.score{display:flex;align-items:center;gap:12px}
+.score svg{flex:none}
+.mbar{display:grid;grid-template-columns:78px minmax(0,1fr) 44px;gap:8px;align-items:center;font-size:10.5px;color:var(--ink-2);padding:4px 0}
+.mbar .tr{height:6px;border-radius:99px;background:#F6D9E6;overflow:hidden}
+.mbar .tr i{display:block;height:100%;border-radius:99px;background:var(--role)}
+.mbar b{text-align:right;font-size:10px;font-weight:700;color:var(--ink-3)}
+.prod{display:flex;gap:8px}
+.prod div{flex:1;border:1.5px dashed var(--line);border-radius:12px;padding:8px;font-size:10px;color:var(--ink-3);text-align:center;font-weight:600}
+.prod div i{display:block;height:34px;border-radius:8px;background:var(--surface-2);margin-bottom:6px}
+.tl{position:relative;padding-left:18px;display:flex;flex-direction:column;gap:10px}
+.tl::before{content:"";position:absolute;left:5px;top:6px;bottom:6px;width:1.5px;background:var(--line)}
+.tl-i{position:relative}
+.tl-i::before{content:"";position:absolute;left:-17px;top:5px;width:9px;height:9px;border-radius:99px;background:#fff;border:2px solid var(--tc,var(--role))}
+.tl-i b{display:block;font-size:12px;font-weight:650}
+.tl-i span{display:block;font-size:10.5px;color:var(--ink-3)}
+.tl-i time{font-size:10px;font-weight:700;color:var(--ink-3);letter-spacing:.03em}
+.cmp{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:30px}
+
+/* ---------- doctor ---------- */
+.doc-grid{display:grid;grid-template-columns:270px minmax(0,1fr) 290px;gap:16px;align-items:start}
+.status-pill{display:inline-flex;align-items:center;gap:8px;padding:8px 14px;border-radius:99px;background:#E6F6E8;color:var(--good-t);font-weight:700;font-size:13px}
+.mini3{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:14px}
+.mini3 div{background:var(--surface-2);border-radius:12px;padding:9px 8px;text-align:center}
+.mini3 b{display:block;font-size:16px;font-weight:750;letter-spacing:-.01em}
+.mini3 span{font-size:10.5px;color:var(--ink-3);font-weight:600}
+.q{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:10px;align-items:center;padding:10px 0;border-top:1px solid var(--line-2);font-size:12.5px}
+.q:first-of-type{border-top:0}
+.q b{display:block;font-weight:650}
+.q small{display:block;font-size:11.5px;color:var(--ink-3);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.q .w{text-align:right;font-variant-numeric:tabular-nums;font-weight:700;font-size:12px}
+.q.mine{background:#EEF5FD;margin:0 -12px;padding:10px 12px;border-radius:12px;border-top:0}
+.stage{border-radius:26px;overflow:hidden;background:#071A2B;color:#fff;position:relative;min-height:430px;display:flex;flex-direction:column;
+  background-image:radial-gradient(600px 340px at 50% -10%,rgba(51,140,237,.4),transparent 70%)}
+.incoming{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:30px 22px;gap:14px}
+.ring{position:relative;width:132px;height:132px}
+.ring svg{transform:rotate(-90deg)}
+.ring .bar{stroke-dasharray:377;stroke-dashoffset:0;animation:cd 30s linear forwards}
+@keyframes cd{to{stroke-dashoffset:377}}
+.ring .inside{position:absolute;inset:0;display:grid;place-items:center}
+.ring .av{width:92px;height:92px;font-size:28px;background:linear-gradient(135deg,#F9B38F,#F26B3A)}
+.incoming h2{font-size:22px;font-weight:800;letter-spacing:-.02em}
+.incoming .who{font-size:15px;color:#D5E6F7}
+.incoming .chips{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;max-width:520px}
+.incoming .chips span{padding:5px 11px;border-radius:99px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.14);font-size:12px;font-weight:600}
+.incoming .acts{display:flex;gap:10px;margin-top:6px;flex-wrap:wrap;justify-content:center}
+.btn.accept{background:#22C55E;color:#04260f;padding:14px 30px;font-size:15px;border-radius:99px;box-shadow:0 14px 30px -12px #22C55E}
+.btn.accept:hover{background:#3BD873}
+.btn.pass{background:rgba(255,255,255,.1);color:#fff;border-color:rgba(255,255,255,.2);padding:14px 22px;border-radius:99px;font-size:15px}
+.incoming .auto{font-size:12px;color:#9DB9D6}
+.consult{display:none;flex:1;flex-direction:column}
+.stage.live-on .incoming{display:none}
+.stage.live-on .consult{display:flex}
+.video{position:relative;flex:1;min-height:270px;background:radial-gradient(400px 260px at 50% 40%,#294e6e,#0b2236 70%);display:grid;place-items:center}
+.video .big-av{width:112px;height:112px;border-radius:99px;font-size:34px;font-weight:800;display:grid;place-items:center;background:linear-gradient(135deg,#F9B38F,#F26B3A);box-shadow:0 0 0 10px rgba(255,255,255,.06),0 0 0 22px rgba(255,255,255,.03)}
+.video .v-top{position:absolute;left:14px;right:14px;top:14px;display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.video .v-chip{display:inline-flex;align-items:center;gap:7px;padding:6px 11px;border-radius:99px;background:rgba(0,0,0,.4);backdrop-filter:blur(6px);font-size:12px;font-weight:600}
+.video .rec{color:#ff6b6b}
+.video .v-name{position:absolute;left:14px;bottom:14px;font-size:13px;font-weight:650;background:rgba(0,0,0,.4);padding:6px 11px;border-radius:10px;backdrop-filter:blur(6px)}
+.video .pip{position:absolute;right:14px;bottom:14px;width:104px;height:74px;border-radius:14px;background:linear-gradient(135deg,#1670C9,#0f4a96);display:grid;place-items:center;font-weight:800;border:2px solid rgba(255,255,255,.25);font-size:13px}
+.v-ctrl{display:flex;justify-content:center;gap:10px;padding:12px;background:#06131f}
+.v-ctrl button{width:44px;height:44px;border-radius:99px;border:0;background:rgba(255,255,255,.1);color:#fff;display:grid;place-items:center}
+.v-ctrl button.end{background:#E5484D;width:64px}
+.scribe{background:#fff;color:var(--ink);padding:16px 18px;border-top:1px solid var(--line)}
+.scribe-h{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:10px;flex-wrap:wrap}
+.sline{display:grid;grid-template-columns:64px minmax(0,1fr);gap:10px;padding:6px 0;font-size:13px}
+.sline .sp{font-size:11px;font-weight:700;color:var(--ink-3);padding-top:2px}
+.sline .or{color:var(--ink)}
+.sline .tr{color:var(--ink-3);font-size:12.5px}
+.caret::after{content:"";display:inline-block;width:2px;height:13px;background:var(--s1);margin-left:2px;vertical-align:-2px;animation:blink 1s steps(2) infinite}
+@keyframes blink{50%{opacity:0}}
+.soap{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:10px}
+.soap div{background:var(--surface-2);border:1px solid var(--line-2);border-radius:12px;padding:9px 11px;font-size:12.5px;color:var(--ink-2)}
+.soap b{display:block;font-size:10.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-3);margin-bottom:2px}
+.flags{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 14px}
+.rx-grid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:16px;align-items:start;margin-top:16px}
+.med{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 10px;padding:11px 12px;border:1px solid var(--line);border-radius:14px;background:var(--surface-2)}
+.med b{font-weight:650}
+.med span{font-size:12px;color:var(--ink-3)}
+.med .pills{display:flex;gap:5px;flex-wrap:wrap;grid-column:1/-1}
+.rx{background:#fff;border:1px solid var(--line);border-radius:10px;box-shadow:var(--sh-2);font-size:12.5px;color:#14211d;position:relative;overflow:hidden}
+.rx::before{content:"";display:block;height:7px;background:linear-gradient(90deg,#0B6B58,#2FD6AA 55%,#F26B3A)}
+.rx-in{padding:22px 26px 20px}
+.rx-head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;align-items:start;padding-bottom:14px;border-bottom:1.5px solid #0B6B58}
+.rx-org{display:flex;gap:11px;align-items:center}
+.rx-org b{display:block;font-size:15px;font-weight:800;letter-spacing:-.01em;color:#084C3F;line-height:1.2}
+.rx-org span{display:block;font-size:10.5px;color:#5b6a64}
+.rx-doc{text-align:right}
+.rx-doc b{display:block;font-size:15px;font-weight:800;letter-spacing:-.01em}
+.rx-doc span{display:block;font-size:11px;color:#5b6a64;line-height:1.45}
+.rx-pt{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px 14px;padding:12px 0;border-bottom:1px solid var(--line);font-size:11.5px}
+.rx-pt span{display:block;font-size:9.5px;letter-spacing:.06em;text-transform:uppercase;color:#7a8882;font-weight:700}
+.rx-pt b{font-weight:650}
+.rx-sec{padding-top:12px}
+.rx-sec h5{margin:0 0 4px;font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:#0B6B58;font-weight:800}
+.rx-sym{font-size:26px;font-weight:800;color:#0B6B58;line-height:1;margin:14px 0 4px;font-family:Georgia,"Times New Roman",serif}
+.rx-tbl{width:100%;border-collapse:collapse;font-size:12px}
+.rx-tbl th{font-size:9.5px;letter-spacing:.06em;text-transform:uppercase;color:#7a8882;text-align:left;padding:6px 8px 6px 0;border-bottom:1px solid var(--line);font-weight:700}
+.rx-tbl td{padding:9px 8px 9px 0;border-bottom:1px solid var(--line-2);vertical-align:top}
+.rx-tbl td b{font-weight:700}
+.rx-tbl td small{display:block;color:#5b6a64;font-size:11px;margin-top:1px}
+.rx-adv{margin:4px 0 0;padding-left:18px;display:flex;flex-direction:column;gap:3px}
+.rx-foot{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:14px;align-items:end;margin-top:18px;padding-top:14px;border-top:1px solid var(--line)}
+.rx-foot .ver{font-size:10px;color:#5b6a64;line-height:1.5}
+.rx-sign{text-align:right;font-size:11px;color:#5b6a64}
+.rx-sign i{display:block;font-family:"Snell Roundhand","Brush Script MT","Segoe Script",cursive;font-size:24px;color:#0d2b4f;font-style:normal;line-height:1.1}
+.rx-bar{background:var(--surface-2);border-top:1px solid var(--line);padding:9px 26px;font-size:10px;color:#5b6a64;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+
+/* ---------- responsive ---------- */
+@media (max-width:1240px){
+  .kpis{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .doc-grid{grid-template-columns:250px minmax(0,1fr)}
+  .doc-grid>.hist{grid-column:1/-1}
+  .principles{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .payouts{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .core-items{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .flow{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .flow-step:nth-child(3)::after{display:none}
+}
+@media (max-width:1100px){
+  .s3,.s4{grid-column:span 6}.s5,.s7,.s8,.s9{grid-column:span 12}
+  .map-card{grid-template-columns:1fr}
+  .ag-list{border-left:0;border-top:1px solid var(--line)}
+  .ag-rows{max-height:260px}
+  .hero-grid{grid-template-columns:1fr}
+  .chain{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .chain .node:nth-child(2)::after,.chain .node:nth-child(2)::before{display:none}
+  .rx-grid{grid-template-columns:1fr}
+}
+@media (max-width:1023px){
+  .shell{grid-template-columns:minmax(0,1fr)}
+  .rail{height:auto;padding:10px 14px 10px;gap:8px;background-image:none;min-width:0}
+  .brand{padding:0}
+  .brand-sub{display:none}
+  .rail-label,.rail-foot{display:none}
+  .nav{flex-direction:row;overflow-x:auto;scrollbar-width:none;margin:0 -14px;padding:0 14px;gap:6px}
+  .nav::-webkit-scrollbar{display:none}
+  .nav a{padding:6px 12px 6px 6px;border-radius:99px;white-space:nowrap;background:rgba(255,255,255,.05);font-size:12.5px;gap:8px}
+  .nav a .nav-ic{width:24px;height:24px;border-radius:99px}
+  .nav a .nav-ic svg{width:13px;height:13px}
+  .nav a small{display:none}
+  main{padding:20px 18px 64px}
+}
+@media (max-width:820px){
+  .mods,.svc-grid,.earners,.phases,.strip3{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .journeys,.money,.guards,.cmp,.rec-grid{grid-template-columns:1fr}
+  .doc-grid{grid-template-columns:1fr}
+  .core-band{grid-template-columns:1fr}
+  .layer{grid-template-columns:1fr;gap:8px}
+  .flow{grid-template-columns:1fr 1fr}
+  .flow-step::after{display:none}
+}
+@media (max-width:640px){
+  main{padding:16px 14px 56px}
+  .grid{gap:12px}
+  .s2,.s3,.s4,.s5,.s6,.s7,.s8,.s9,.s12{grid-column:1/-1}
+  .kpis{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+  .kpi{padding:13px}
+  .kpi-v{font-size:21px}
+  .kpi-b .spark{display:none}
+  .card{padding:16px;border-radius:18px}
+  .tbl-wrap{margin:0 -16px -6px;padding:0 16px}
+  .mods,.svc-grid,.earners,.phases,.strip3,.principles,.chain,.chain-2,.flow{grid-template-columns:1fr}
+  .chain{gap:14px}.chain-2{gap:14px;margin-top:14px}
+  .chain .node::after,.chain .node::before{display:none!important}
+  .core-items{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .payouts{grid-template-columns:1fr}
+  .hero{border-radius:22px}
+  .vh-actions{width:100%}
+  .vh-actions .btn,.vh-actions .select{flex:1}
+  .map{aspect-ratio:auto;min-height:0;display:flex;flex-direction:column}
+  .map .map-canvas{position:relative;aspect-ratio:800/520}
+  .map-legend{position:static;margin:0 10px 10px;border:0;background:transparent;padding:0}
+  .pin{width:28px;height:28px;font-size:9.5px;border-width:2px}
+  .hb{grid-template-columns:104px minmax(0,1fr)}
+  .rx-in{padding:16px}
+  .rx-head{grid-template-columns:1fr}
+  .rx-doc{text-align:left}
+  .rx-pt{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .rx-tbl .hide-s{display:none}
+  .rx-foot{grid-template-columns:auto minmax(0,1fr)}
+  .rx-sign{grid-column:1/-1;text-align:left}
+  .soap{grid-template-columns:1fr}
+  .phones{grid-template-columns:1fr}
+  .callout{grid-template-columns:1fr}
+}
+@media (min-width:641px){.map .map-canvas{position:absolute;inset:0}}
+@media (prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important}}
+@media print{.rail,.vh,.tabs{display:none}main{padding:0}}
+
+</style>
+</head>
+<body>
+<div class="shell">
+  <aside class="rail">
+    <a class="brand" href="#blueprint" aria-label="HNI Total Wellness — blueprint">
+      <span id="brand-logo"></span>
+      <span>
+        <span class="brand-name">HNI Total Wellness</span>
+        <span class="brand-sub">Powered by InstaPraxis</span>
+      </span>
+    </a>
+    <div class="rail-label">Experiences</div>
+    <nav class="nav" id="nav" aria-label="Role dashboards"></nav>
+    <div class="rail-foot">
+      <span class="pill-note">Design prototype</span>
+      <span>All names, prices and figures are sample data for discussion.</span>
+    </div>
+  </aside>
+  <main id="view" tabindex="-1"></main>
+</div>
+<div class="tt" id="tt" role="tooltip"></div>
+
+<script>
+/* HNI Total Wellness — prototype core: router, icons, helpers, charts */
+(function () {
+  const App = (window.App = { views: {}, order: [], current: null, _leave: [] });
+  const $ = (window.$ = (s, r) => (r || document).querySelector(s));
+  const $$ = (window.$$ = (s, r) => Array.from((r || document).querySelectorAll(s)));
+
+  /* ---------- icons (24px stroke set) ---------- */
+  const I = {
+    home: '<path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/>',
+    users: '<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/>',
+    user: '<path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/>',
+    userplus: '<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M19 8v6"/><path d="M22 11h-6"/>',
+    steth: '<path d="M5 2H4a2 2 0 0 0-2 2v5a6 6 0 0 0 12 0V4a2 2 0 0 0-2-2h-1"/><path d="M8 15v1a6 6 0 0 0 12 0v-4"/><circle cx="20" cy="10" r="2"/>',
+    pill: '<path d="m10.5 20.5 10-10a4.95 4.95 0 1 0-7-7l-10 10a4.95 4.95 0 1 0 7 7Z"/><path d="m8.5 8.5 7 7"/>',
+    flask: '<path d="M10 2v7.5L4.7 18.4a2 2 0 0 0 1.7 3.1h11.2a2 2 0 0 0 1.7-3.1L14 9.5V2"/><path d="M8.5 2h7"/><path d="M7 16h10"/>',
+    scan: '<path d="M3 7V5a2 2 0 0 1 2-2h2"/><path d="M17 3h2a2 2 0 0 1 2 2v2"/><path d="M21 17v2a2 2 0 0 1-2 2h-2"/><path d="M7 21H5a2 2 0 0 1-2-2v-2"/><path d="M7 12h10"/>',
+    scanface: '<path d="M3 7V5a2 2 0 0 1 2-2h2"/><path d="M17 3h2a2 2 0 0 1 2 2v2"/><path d="M21 17v2a2 2 0 0 1-2 2h-2"/><path d="M7 21H5a2 2 0 0 1-2-2v-2"/><path d="M8 14s1.5 2 4 2 4-2 4-2"/><path d="M9 9h.01"/><path d="M15 9h.01"/>',
+    sparkles: '<path d="m12 3-1.9 5.8a2 2 0 0 1-1.3 1.3L3 12l5.8 1.9a2 2 0 0 1 1.3 1.3L12 21l1.9-5.8a2 2 0 0 1 1.3-1.3L21 12l-5.8-1.9a2 2 0 0 1-1.3-1.3z"/>',
+    dumbbell: '<path d="M6.5 6.5v11"/><path d="M17.5 6.5v11"/><path d="M6.5 12h11"/><path d="M3.5 9v6"/><path d="M20.5 9v6"/>',
+    heart: '<path d="M19 14c1.5-1.5 3-3.2 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.8 0-3 .5-4.5 2-1.5-1.5-2.7-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4 3 5.5l7 7z"/><path d="M3.2 12H9l1-2 2 4.5 2-3.5 1 1h5.3"/>',
+    leaf: '<path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.5 19 2c1 2 2 4.2 2 8 0 5.5-4.8 10-10 10Z"/><path d="M2 21c0-3 1.9-5.4 5.1-6C9.5 14.5 12 13 13 12"/>',
+    pin: '<path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/>',
+    wallet: '<path d="M20 7H5a2 2 0 0 1 0-4h13v4"/><path d="M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1V8a1 1 0 0 0-1-1"/><path d="M16.5 14h.01"/>',
+    rupee: '<path d="M6 3h12"/><path d="M6 8h12"/><path d="m6 13 8.5 8"/><path d="M6 13h3a5 5 0 0 0 0-10"/>',
+    chart: '<path d="M3 3v18h18"/><path d="M8 17v-5"/><path d="M13 17V7"/><path d="M18 17v-8"/>',
+    shield: '<path d="M20 13c0 5-3.5 7.5-7.7 8.9a1 1 0 0 1-.6 0C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.2-2.7a1.2 1.2 0 0 1 1.6 0C14.5 3.8 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/>',
+    video: '<path d="m16 13 5.2 3.5a.5.5 0 0 0 .8-.4V7.9a.5.5 0 0 0-.8-.4L16 10.5"/><rect x="2" y="6" width="14" height="12" rx="2"/>',
+    mic: '<path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><path d="M12 19v3"/>',
+    phone: '<path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/>',
+    check: '<path d="M20 6 9 17l-5-5"/>',
+    x: '<path d="M18 6 6 18"/><path d="m6 6 12 12"/>',
+    clock: '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
+    bell: '<path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.9 1.9 0 0 0 3.4 0"/>',
+    chevr: '<path d="m9 18 6-6-6-6"/>',
+    chevl: '<path d="m15 18-6-6 6-6"/>',
+    arrow: '<path d="M5 12h14"/><path d="m12 5 7 7-7 7"/>',
+    file: '<path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v5h6"/><path d="M8 13h8"/><path d="M8 17h8"/><path d="M8 9h2"/>',
+    cal: '<rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4"/><path d="M8 2v4"/><path d="M3 10h18"/>',
+    lang: '<path d="m5 8 6 6"/><path d="m4 14 6-6 2-3"/><path d="M2 5h12"/><path d="M7 2h1"/><path d="m22 22-5-10-5 10"/><path d="M14 18h6"/>',
+    building: '<rect x="4" y="2" width="16" height="20" rx="2"/><path d="M9 22v-4h6v4"/><path d="M8 6h.01"/><path d="M16 6h.01"/><path d="M12 6h.01"/><path d="M12 10h.01"/><path d="M12 14h.01"/><path d="M16 10h.01"/><path d="M16 14h.01"/><path d="M8 10h.01"/><path d="M8 14h.01"/>',
+    layers: '<path d="m12 2 9 5-9 5-9-5z"/><path d="m3 12 9 5 9-5"/><path d="m3 17 9 5 9-5"/>',
+    cpu: '<rect x="5" y="5" width="14" height="14" rx="2"/><rect x="9" y="9" width="6" height="6" rx="1"/><path d="M9 2v3"/><path d="M15 2v3"/><path d="M9 19v3"/><path d="M15 19v3"/><path d="M2 9h3"/><path d="M2 15h3"/><path d="M19 9h3"/><path d="M19 15h3"/>',
+    db: '<ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5v14a9 3 0 0 0 18 0V5"/><path d="M3 12a9 3 0 0 0 18 0"/>',
+    zap: '<path d="M13 2 4 14h7l-1 8 9-12h-7z"/>',
+    plus: '<path d="M12 5v14"/><path d="M5 12h14"/>',
+    camera: '<path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3z"/><circle cx="12" cy="13" r="3"/>',
+    route: '<circle cx="6" cy="19" r="3"/><path d="M9 19h8.5a3.5 3.5 0 0 0 0-7h-11a3.5 3.5 0 0 1 0-7H15"/><circle cx="18" cy="5" r="3"/>',
+    printer: '<path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><path d="M6 9V3h12v6"/><rect x="6" y="14" width="12" height="8" rx="1"/>',
+    badge: '<path d="M3.85 8.62a4 4 0 0 1 4.78-4.77 4 4 0 0 1 6.74 0 4 4 0 0 1 4.78 4.78 4 4 0 0 1 0 6.74 4 4 0 0 1-4.77 4.78 4 4 0 0 1-6.75 0 4 4 0 0 1-4.78-4.77 4 4 0 0 1 0-6.76Z"/><path d="m9 12 2 2 4-4"/>',
+    activity: '<path d="M22 12h-4l-3 9L9 3l-3 9H2"/>',
+    msg: '<path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>',
+    grid: '<rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/>',
+    trend: '<path d="m22 7-8.5 8.5-5-5L2 17"/><path d="M16 7h6v6"/>',
+    globe: '<circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3a14 14 0 0 1 0 18 14 14 0 0 1 0-18"/>',
+    lock: '<rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/>',
+    mobile: '<rect x="6" y="2" width="12" height="20" rx="2.5"/><path d="M11 18h2"/>',
+    monitor: '<rect x="2" y="4" width="20" height="13" rx="2"/><path d="M8 21h8"/><path d="M12 17v4"/>',
+    coins: '<circle cx="8" cy="8" r="5"/><path d="M18.1 10.4A5 5 0 1 1 11.6 17"/><path d="M7 6h1v4"/>',
+    star: '<path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z"/>',
+    eye: '<path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/>',
+    download: '<path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M4 21h16"/>',
+    share: '<path d="M4 12v7a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-7"/><path d="M12 3v12"/><path d="m8 7 4-4 4 4"/>',
+    truck: '<path d="M14 17V5a1 1 0 0 0-1-1H3a1 1 0 0 0-1 1v11a1 1 0 0 0 1 1h1"/><path d="M14 8h4l4 5v3a1 1 0 0 1-1 1h-1"/><path d="M9 17h6"/><circle cx="6.5" cy="17.5" r="2.5"/><circle cx="17.5" cy="17.5" r="2.5"/>',
+    smile: '<circle cx="12" cy="12" r="9"/><path d="M8 14s1.5 2 4 2 4-2 4-2"/><path d="M9 9h.01"/><path d="M15 9h.01"/>',
+    idcard: '<rect x="2" y="5" width="20" height="14" rx="2"/><circle cx="8" cy="11" r="2"/><path d="M5 16a3 3 0 0 1 6 0"/><path d="M14 10h4"/><path d="M14 14h4"/>',
+    history: '<path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/><path d="M12 7v5l3 2"/>',
+    wifi: '<path d="M5 12.5a10 10 0 0 1 14 0"/><path d="M8.5 16a5 5 0 0 1 7 0"/><path d="M12 20h.01"/><path d="M2 8.8a15 15 0 0 1 20 0"/>',
+    table: '<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 10h18"/><path d="M3 15h18"/><path d="M9 4v16"/>',
+    settings: '<circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-2.8 1.2V21a2 2 0 1 1-4 0v-.1A1.7 1.7 0 0 0 7.2 19.7l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0-1.2-2.8H3a2 2 0 1 1 0-4h.1A1.7 1.7 0 0 0 4.3 7.2l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 2.8-1.2V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 2.8 1.2l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0 1.2 2.8h.2a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.4 1.1Z"/>',
+  };
+  window.icon = (n, s = 18, c = '') =>
+    `<svg class="ic ${c}" width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${I[n] || ''}</svg>`;
+
+  /* placeholder HNI mark — swap for the official HNI logo file */
+  window.logo = (s = 36, flat = false) =>
+    `<svg width="${s}" height="${s}" viewBox="0 0 40 40" aria-hidden="true">${flat ? '' : '<defs><linearGradient id="lgm" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2FD6AA"/><stop offset="1" stop-color="#0B6B58"/></linearGradient></defs>'}<rect width="40" height="40" rx="12" fill="${flat ? '#0B6B58' : 'url(#lgm)'}"/><path d="M12 10v20M28 10v20M12 20h4l2.5-5 3.5 10 2.5-5H28" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+
+  /* ---------- helpers ---------- */
+  window.inr = (n) => '₹' + Number(n).toLocaleString('en-IN');
+  window.lakh = (n) => '₹' + n.toFixed(1) + 'L';
+  const initials = (name) => name.replace(/^(Dr\.|Md\.)\s*/, '').split(/\s+/).map((w) => w[0]).slice(0, 2).join('').toUpperCase();
+  window.initials = initials;
+  window.avatar = (name, color = '#0B6B58', cls = '') => `<span class="av ${cls}" style="background:${color}">${initials(name)}</span>`;
+  window.kpi = ({ label, value, delta, dir = 'up', good = true, vs = 'vs prev 30d', note, spark, ic }) => `
+    <div class="kpi card">
+      <div class="kpi-top"><span class="kpi-l">${label}</span>${ic ? `<span class="kpi-ic">${icon(ic, 15)}</span>` : ''}</div>
+      <div class="kpi-v">${value}</div>
+      <div class="kpi-b">${delta ? `<div class="kpi-d"><span class="delta ${good ? 'good' : 'bad'}">${dir === 'up' ? '▲' : '▼'} ${delta}</span><span>${vs}</span></div>` : `<span>${note || ''}</span>`}${spark ? Charts.spark(spark) : ''}</div>
+    </div>`;
+  window.viewHead = ({ eyebrow, title, sub, actions = '', tabs = [] }) => `
+    <header class="vh">
+      <div><span class="eyebrow"><i></i>${eyebrow}</span><h1>${title}</h1><p class="sub">${sub}</p></div>
+      <div class="vh-actions">${actions}</div>
+    </header>
+    ${tabs.length ? `<nav class="tabs" aria-label="Sections">${tabs.map((t) => `<a href="#" data-scroll="${t[0]}">${t[1]}</a>`).join('')}</nav>` : ''}`;
+  window.chartCard = ({ id, title, sub, legend = '', cls = '', extra = '' }) => `
+    <div class="card ${cls}">
+      <div class="card-h"><div><h3>${title}</h3><p class="sub">${sub || ''}</p></div>
+        <button class="btn xs ghost" data-tbl="${id}" aria-pressed="false">${icon('table', 13)} Table</button></div>
+      ${legend ? `<div class="legend">${legend}</div>` : ''}
+      <div class="chart" id="${id}"></div>${extra}
+    </div>`;
+  window.lg = (color, name) => `<span class="lg"><i style="background:${color}"></i>${name}</span>`;
+  /* deterministic fake QR for mock-ups */
+  window.qr = (size = 64, seed = 7) => {
+    const n = 21, c = size / n; let s = seed, out = '';
+    const rnd = () => ((s = (s * 9301 + 49297) % 233280), s / 233280);
+    const finder = (x, y) => x < 7 && y < 7 || x > 13 && y < 7 || x < 7 && y > 13;
+    for (let y = 0; y < n; y++) for (let x = 0; x < n; x++) {
+      let on;
+      if (finder(x, y)) { const fx = x > 13 ? x - 14 : x, fy = y > 13 ? y - 14 : y; on = fx === 0 || fx === 6 || fy === 0 || fy === 6 || (fx > 1 && fx < 5 && fy > 1 && fy < 5); }
+      else on = rnd() > 0.52;
+      if (on) out += `<rect x="${(x * c).toFixed(2)}" y="${(y * c).toFixed(2)}" width="${(c + 0.3).toFixed(2)}" height="${(c + 0.3).toFixed(2)}"/>`;
+    }
+    return `<svg width="${size}" height="${size}" viewBox="0 0 ${size} ${size}" fill="#0C1A17" aria-label="Verification QR code (sample)" role="img">${out}</svg>`;
+  };
+
+  /* ---------- tooltip ---------- */
+  const tt = () => $('#tt');
+  function showTT(html, x, y) {
+    const t = tt(); t.innerHTML = html; t.classList.add('on');
+    const r = t.getBoundingClientRect();
+    let L = x + 14, T = y + 14;
+    if (L + r.width > innerWidth - 8) L = x - r.width - 14;
+    if (T + r.height > innerHeight - 8) T = y - r.height - 14;
+    t.style.left = Math.max(8, L) + 'px'; t.style.top = Math.max(8, T) + 'px';
+  }
+  function hideTT() { tt().classList.remove('on'); }
+  window.showTT = showTT; window.hideTT = hideTT;
+
+  /* ---------- charts ---------- */
+  const Charts = (window.Charts = {});
+  const GRID = '#e7e7e7', AXIS = '#c2c2c2';
+  function ticks(max, n = 4) {
+    const raw = max / n, p = Math.pow(10, Math.floor(Math.log10(raw))), f = raw / p;
+    const st = (f <= 1 ? 1 : f <= 2 ? 2 : f <= 2.5 ? 2.5 : f <= 5 ? 5 : 10) * p;
+    const top = Math.ceil(max / st - 1e-9) * st, out = [];
+    for (let v = 0; v <= top + 1e-9; v += st) out.push(+v.toFixed(6));
+    return out;
+  }
+  const sum = (a) => a.reduce((x, y) => x + y, 0);
+
+  Charts.spark = (vals, color = '#257de0', w = 60, h = 26) => {
+    const mn = Math.min(...vals), mx = Math.max(...vals);
+    const pts = vals.map((v, i) => [2 + (i * (w - 7)) / (vals.length - 1), h - 4 - ((v - mn) / (mx - mn || 1)) * (h - 8)]);
+    const e = pts[pts.length - 1];
+    return `<svg class="spark" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}" aria-hidden="true"><polyline points="${pts.map((p) => p.map((n) => n.toFixed(1)).join(',')).join(' ')}" fill="none" stroke="#b9c2bd" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/><circle cx="${e[0].toFixed(1)}" cy="${e[1].toFixed(1)}" r="3" fill="${color}" stroke="#fff" stroke-width="1.5"/></svg>`;
+  };
+
+  Charts.line = function (el, spec) {
+    el._spec = Object.assign({}, spec, { type: 'line' });
+    const W = el.clientWidth || 600, H = spec.height || 250, m = { l: 40, r: 62, t: 14, b: 28 };
+    const iw = W - m.l - m.r, ih = H - m.t - m.b, n = spec.labels.length;
+    const tk = ticks(Math.max(...spec.series.flatMap((s) => s.values))), top = tk[tk.length - 1];
+    const x = (i) => m.l + (i * iw) / (n - 1), y = (v) => m.t + ih - (v / top) * ih;
+    const fmt = spec.fmt || ((v) => v), tf = spec.tickFmt || ((v) => v);
+    let s = `<svg width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" role="img" aria-label="${spec.title || 'Line chart'}">`;
+    tk.forEach((v) => { s += `<line x1="${m.l}" x2="${W - m.r}" y1="${y(v)}" y2="${y(v)}" stroke="${v === 0 ? AXIS : GRID}"/><text x="${m.l - 8}" y="${y(v) + 4}" text-anchor="end" class="ax">${tf(v)}</text>`; });
+    const every = Math.max(1, Math.ceil(n / Math.max(2, Math.floor(iw / 56))));
+    spec.labels.forEach((l, i) => { if ((n - 1 - i) % every === 0) s += `<text x="${x(i)}" y="${H - 8}" text-anchor="middle" class="ax">${l}</text>`; });
+    spec.series.forEach((se) => {
+      const pts = se.values.map((v, i) => [x(i), y(v)]);
+      const d = pts.map((p, i) => (i ? 'L' : 'M') + p[0].toFixed(1) + ' ' + p[1].toFixed(1)).join(' ');
+      s += `<path d="${d} L${x(n - 1)} ${y(0)} L${x(0)} ${y(0)} Z" fill="${se.color}" opacity=".1"/><path d="${d}" fill="none" stroke="${se.color}" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>`;
+      const e = pts[n - 1];
+      s += `<circle cx="${e[0]}" cy="${e[1]}" r="4" fill="${se.color}" stroke="#fff" stroke-width="2"/><text x="${e[0] + 9}" y="${e[1] + 4}" class="lbl">${fmt(se.values[n - 1])}</text>`;
+    });
+    s += `<g class="hv" style="display:none"><line class="cross" y1="${m.t}" y2="${m.t + ih}" stroke="#8f9a95"/>${spec.series.map((se) => `<circle r="4.5" fill="${se.color}" stroke="#fff" stroke-width="2"/>`).join('')}</g>`;
+    s += `<rect x="${m.l - 6}" y="${m.t}" width="${iw + 12}" height="${ih}" fill="transparent" class="hit"/></svg>`;
+    el.innerHTML = s;
+    const hv = $('.hv', el), hit = $('.hit', el), svg = $('svg', el);
+    const move = (e) => {
+      const r = svg.getBoundingClientRect(), px = (e.clientX - r.left) * (W / r.width);
+      const i = Math.max(0, Math.min(n - 1, Math.round(((px - m.l) / iw) * (n - 1))));
+      hv.style.display = '';
+      const c = $('.cross', hv); c.setAttribute('x1', x(i)); c.setAttribute('x2', x(i));
+      $$('circle', hv).forEach((ci, k) => { ci.setAttribute('cx', x(i)); ci.setAttribute('cy', y(spec.series[k].values[i])); });
+      const rows = spec.series.map((se) => `<div class="tt-row"><i style="background:${se.color}"></i>${se.name}<b>${fmt(se.values[i])}</b></div>`).join('');
+      const tot = spec.total ? `<div class="tt-row tt-total">Total<b>${fmt(sum(spec.series.map((se) => se.values[i])))}</b></div>` : '';
+      showTT(`<div class="tt-h">${spec.labels[i]}</div>${rows}${tot}`, e.clientX, e.clientY);
+    };
+    hit.addEventListener('pointermove', move); hit.addEventListener('pointerdown', move);
+    hit.addEventListener('pointerleave', () => { hv.style.display = 'none'; hideTT(); });
+  };
+
+  Charts.stack = function (el, spec) {
+    el._spec = Object.assign({}, spec, { type: 'stack' });
+    const W = el.clientWidth || 600, H = spec.height || 230, m = { l: 34, r: 8, t: 12, b: 26 };
+    const iw = W - m.l - m.r, ih = H - m.t - m.b, n = spec.labels.length;
+    const totals = spec.labels.map((_, i) => sum(spec.series.map((s) => s.values[i])));
+    const tk = ticks(Math.max(...totals)), top = tk[tk.length - 1];
+    const band = iw / n, bw = Math.min(24, band * 0.62), y = (v) => m.t + ih - (v / top) * ih;
+    const fmt = spec.fmt || ((v) => v);
+    let s = `<svg width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" role="img" aria-label="${spec.title || 'Stacked columns'}">`;
+    tk.forEach((v) => { s += `<line x1="${m.l}" x2="${W - m.r}" y1="${y(v)}" y2="${y(v)}" stroke="${v === 0 ? AXIS : GRID}"/><text x="${m.l - 8}" y="${y(v) + 4}" text-anchor="end" class="ax">${v}</text>`; });
+    const every = Math.max(1, Math.ceil(n / Math.max(2, Math.floor(iw / 44))));
+    spec.labels.forEach((l, i) => {
+      const cx = m.l + band * i + band / 2, x0 = cx - bw / 2; let base = 0;
+      spec.series.forEach((se, k) => {
+        const v = se.values[i], y1 = y(base + v), h = y(base) - y1 - (k ? 2 : 0), last = k === spec.series.length - 1;
+        if (h > 0) s += last
+          ? `<path d="M${x0} ${y1 + h} V${y1 + 4} Q${x0} ${y1} ${x0 + 4} ${y1} H${x0 + bw - 4} Q${x0 + bw} ${y1} ${x0 + bw} ${y1 + 4} V${y1 + h} Z" fill="${se.color}"/>`
+          : `<rect x="${x0}" y="${y1}" width="${bw}" height="${h}" fill="${se.color}"/>`;
+        base += v;
+      });
+      if ((n - 1 - i) % every === 0) s += `<text x="${cx}" y="${H - 8}" text-anchor="middle" class="ax">${l}</text>`;
+      s += `<rect class="hit" data-i="${i}" x="${m.l + band * i}" y="${m.t}" width="${band}" height="${ih}" fill="transparent"/>`;
+    });
+    el.innerHTML = s + '</svg>';
+    $$('.hit', el).forEach((h) => {
+      const i = +h.dataset.i;
+      const show = (e) => { h.setAttribute('fill', 'rgba(12,26,23,.05)');
+        showTT(`<div class="tt-h">${spec.labels[i]}</div>${spec.series.map((se) => `<div class="tt-row"><i style="background:${se.color}"></i>${se.name}<b>${fmt(se.values[i])}</b></div>`).join('')}<div class="tt-row tt-total">Total<b>${fmt(totals[i])}</b></div>`, e.clientX, e.clientY); };
+      h.addEventListener('pointermove', show); h.addEventListener('pointerdown', show);
+      h.addEventListener('pointerleave', () => { h.setAttribute('fill', 'transparent'); hideTT(); });
+    });
+  };
+
+  Charts.hbar = function (el, spec) {
+    el._spec = Object.assign({}, spec, { type: 'hbar' });
+    const max = Math.max(...spec.rows.map((r) => r.value)), fmt = spec.fmt || ((v) => v);
+    el.innerHTML = `<div class="hbars" role="img" aria-label="${spec.title || 'Bar chart'}">${spec.rows.map((r) => `<div class="hb"><div class="hb-l" title="${r.label}">${r.label}</div><div class="hb-t"><div class="hb-b" style="width:calc((100% - 62px) * ${(r.value / max).toFixed(4)});background:${spec.color || '#257de0'}"></div><span class="hb-v">${fmt(r.value)}</span></div></div>`).join('')}</div>`;
+    $$('.hb', el).forEach((h, i) => {
+      const r = spec.rows[i], tot = sum(spec.rows.map((x) => x.value));
+      h.addEventListener('pointermove', (e) => showTT(`<div class="tt-h">${r.label}</div><div class="tt-row">${spec.unit || 'Value'}<b>${fmt(r.value)}</b></div><div class="tt-row">Share of total<b>${((r.value / tot) * 100).toFixed(1)}%</b></div>`, e.clientX, e.clientY));
+      h.addEventListener('pointerleave', hideTT);
+    });
+  };
+
+  Charts.seg = function (el, spec) {
+    el._spec = Object.assign({}, spec, { type: 'seg' });
+    const tot = sum(spec.parts.map((p) => p.value)), fmt = spec.fmt || ((v) => v);
+    const pct = (p) => Math.round((p.value / tot) * 100) + '%';
+    el.innerHTML = `<div class="seg" role="img" aria-label="${spec.parts.map((p) => `${p.name} ${fmt(p.value)} (${pct(p)})`).join(', ')}">${spec.parts.map((p) => `<div class="seg-p" style="flex:${p.value} 1 0;background:${p.color};color:${p.ink || '#fff'}"><span>${pct(p)}</span></div>`).join('')}</div><div class="legend">${spec.parts.map((p) => `<span class="lg"><i style="background:${p.color}"></i>${p.name} <b>${fmt(p.value)}</b></span>`).join('')}</div>`;
+    $$('.seg-p', el).forEach((d, i) => {
+      const sp = d.firstChild, p = spec.parts[i];
+      if (sp.offsetWidth + 14 > d.clientWidth) sp.style.display = 'none';
+      d.addEventListener('pointermove', (e) => showTT(`<div class="tt-h">${p.name}</div><div class="tt-row">Amount<b>${fmt(p.value)}</b></div><div class="tt-row">Share<b>${pct(p)}</b></div>`, e.clientX, e.clientY));
+      d.addEventListener('pointerleave', hideTT);
+    });
+  };
+
+  Charts.table = function (spec) {
+    const fmt = spec.fmt || ((v) => v);
+    let head, rows;
+    if (spec.type === 'line' || spec.type === 'stack') {
+      head = ['Period', ...spec.series.map((s) => s.name), 'Total'];
+      rows = spec.labels.map((l, i) => [l, ...spec.series.map((s) => fmt(s.values[i])), fmt(sum(spec.series.map((s) => s.values[i])))]);
+    } else if (spec.type === 'hbar') {
+      head = ['Item', spec.unit || 'Value']; rows = spec.rows.map((r) => [r.label, fmt(r.value)]);
+    } else {
+      const tot = sum(spec.parts.map((p) => p.value));
+      head = ['Part', 'Amount', 'Share']; rows = spec.parts.map((p) => [p.name, fmt(p.value), Math.round((p.value / tot) * 100) + '%']);
+    }
+    return `<div style="overflow-x:auto"><table class="tbl compact"><thead><tr>${head.map((h, i) => `<th class="${i ? 'r' : ''}">${h}</th>`).join('')}</tr></thead><tbody>${rows.map((r) => `<tr>${r.map((c, i) => `<td class="${i ? 'r' : ''}">${c}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
+  };
+  Charts.redraw = (el) => { if (el._spec && !el._asTable) Charts[el._spec.type](el, el._spec); };
+
+  /* ---------- router ---------- */
+  App.register = (id, def) => { def.id = id; App.views[id] = def; App.order.push(id); };
+  App.onLeave = (fn) => App._leave.push(fn);
+  App.go = (id, push = true) => {
+    App.route = App.views[id] ? id : 'blueprint';
+    if (push) { try { if (location.hash.slice(1) !== App.route) history.pushState(null, '', '#' + App.route); } catch (e) { /* static preview: route stays in memory */ } }
+    App.render();
+  };
+  App.render = () => {
+    const v = App.views[App.route] || App.views.blueprint;
+    App._leave.splice(0).forEach((f) => f());
+    hideTT();
+    App.current = v;
+    const el = $('#view');
+    el.innerHTML = `<div class="view view-${v.id}" style="--role:${v.color}">${v.render()}<footer class="view-foot"><b>Design concept</b><span>All names, prices, percentages and figures are sample data for discussion, not live results.</span></footer></div>`;
+    $$('#nav a').forEach((a) => a.classList.toggle('active', a.dataset.id === v.id));
+    const act = $('#nav a.active'); if (act && act.scrollIntoView && innerWidth < 1024) act.scrollIntoView({ inline: 'center', block: 'nearest' });
+    window.scrollTo(0, 0);
+    if (v.mount) v.mount(el.firstElementChild);
+    document.title = `${v.label} — HNI Total Wellness`;
+  };
+  App.start = () => {
+    $('#brand-logo').innerHTML = logo(38);
+    $('#nav').innerHTML = App.order.map((id) => { const v = App.views[id];
+      return `<a href="#${id}" data-id="${id}" style="--c:${v.color}"><span class="nav-ic">${icon(v.icon, 16)}</span><span>${v.label}<small>${v.sub}</small></span></a>`; }).join('');
+    const fromHash = () => App.go((location.hash || '').slice(1), false);
+    window.addEventListener('hashchange', fromHash); window.addEventListener('popstate', fromHash);
+    let rt; window.addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(() => $$('.chart').forEach(Charts.redraw), 140); });
+    document.addEventListener('click', (e) => {
+      const nav = e.target.closest('a[href^="#"]');
+      if (nav && !nav.hasAttribute('data-scroll')) { const id = nav.getAttribute('href').slice(1); if (App.views[id]) { e.preventDefault(); App.go(id); return; } }
+      const sc = e.target.closest('[data-scroll]');
+      if (sc) { e.preventDefault(); const t = document.getElementById(sc.dataset.scroll); if (t) t.scrollIntoView({ behavior: 'smooth', block: 'start' }); return; }
+      const tb = e.target.closest('[data-tbl]');
+      if (tb) { const el = document.getElementById(tb.dataset.tbl); if (!el || !el._spec) return;
+        el._asTable = !el._asTable; tb.setAttribute('aria-pressed', el._asTable);
+        tb.innerHTML = el._asTable ? `${icon('chart', 13)} Chart` : `${icon('table', 13)} Table`;
+        if (el._asTable) el.innerHTML = Charts.table(el._spec); else Charts.redraw(el); }
+    });
+    fromHash();
+  };
+})();
+
+/* Blueprint — the platform design: modules, roles, journeys, paid services, money, architecture */
+(function () {
+  const C = { doctor: '#257de0', ngo: '#f47230', hni: '#00b894', idh: '#f2a600', agent: '#ee7fac' };
+  const li = (t) => `<li>${icon('check', 14)}<span>${t}</span></li>`;
+  /* illustrative waveform: identifying spans highlighted (original) or replaced by a tone (masked) */
+  const wave = (masked) => {
+    let s = 13, out = ''; const spans = [[9, 15], [34, 42]];
+    const rnd = () => ((s = (s * 9301 + 49297) % 233280), s / 233280);
+    for (let i = 0; i < 64; i++) {
+      const h = 6 + Math.round(rnd() * 26), hit = spans.some((p) => i >= p[0] && i <= p[1]);
+      if (masked && hit) continue;
+      out += `<rect x="${i * 6}" y="${20 - h / 2}" width="3.4" height="${h}" rx="1.7" fill="${hit ? '#F26B3A' : '#8FB3A9'}"/>`;
+    }
+    if (masked) spans.forEach((p) => { out += `<rect x="${p[0] * 6 - 1}" y="13" width="${(p[1] - p[0] + 1) * 6}" height="14" rx="7" fill="#0C1A17"/><text x="${(p[0] + p[1] + 1) * 3}" y="23" text-anchor="middle" font-size="7.5" font-weight="700" fill="#fff" letter-spacing=".6">TONE</text>`; });
+    return `<svg viewBox="0 0 384 40" width="100%" role="img" aria-label="${masked ? 'Audio with names replaced by a tone' : 'Original audio, names audible'}">${out}</svg>`;
+  };
+
+  const roles = [
+    ['admin', 'building', '#0B6B58', 'HNI Portal Admin', 'Whole network, every rupee'],
+    ['ngo', 'pin', '#4B49C9', 'NGO Admin', 'Agents on a live map, earnings'],
+    ['agent', 'mobile', '#C96A0A', 'Field Agent app', 'Doorstep care, cash log'],
+    ['doctor', 'steth', '#1670C9', 'Doctor console', 'Auto-assigned queue, scribe, Rx'],
+    ['patient', 'heart', '#C2417A', 'Patient app', 'Direct booking, records, scans'],
+  ];
+
+  const mods = [
+    ['steth', '#0B6B58', 'InstaPraxis', 'Clinical core', 'Video consultations, AI scribe in 22 Indian languages, full patient history and branded prescriptions.'],
+    ['pill', '#1670C9', 'InstaPraxis Pharmacy', 'Call-centre doctors and medicines', 'The doctor queue, e-prescriptions, medicine orders, doorstep delivery and monthly refills.'],
+    ['route', '#4B49C9', 'InstaFields', 'Field operations', 'Agent IDs, one agent to one area, live location on the map, visit logs and routes.'],
+    ['scanface', '#C2417A', 'HNI SkinIQ', 'Skin, hair and beauty', 'AI skin and hair scans, derma consults, care regimens and product matches after a scan.'],
+    ['dumbbell', '#C96A0A', 'InstaFit', 'Fitness', 'Personal plans, activity and vitals tracking, coach check-ins and progress reports.'],
+    ['leaf', '#2F8F5B', 'InstaWell', 'Everyday wellness', 'Chronic-care, nutrition and mind programmes that keep families engaged month after month.'],
+  ];
+
+  const svc = [
+    ['steth', 'Doctor consultations', 'Per use', 'info', [
+      ['GP video consult, through agent', '₹100 cash'], ['GP video consult, direct', '₹150 UPI'],
+      ['Specialist: skin, women, child, diabetes, heart, mind', '₹299–499'], ['Second opinion on reports', '₹199'], ['Follow-up within 7 days', 'Free']]],
+    ['scan', 'Scans', 'Per use', 'info', [
+      ['Skin and hair scan, basic', 'Free'], ['Detailed scan report with care plan', '₹49'],
+      ['Vitals scan', '₹29'], ['Lab report explained in own language', '₹29'], ['Old prescriptions scanned into history', 'Free']]],
+    ['pill', 'Medicines and lab tests', 'Margin', 'accent', [
+      ['Medicines from the prescription', '12–18% margin'], ['Monthly refill packs, delivered by agent', 'Margin + ₹20'],
+      ['Lab tests, home sample collection', '20–30% margin'], ['Health check packages', '₹399–999']]],
+    ['star', 'Memberships and programmes', 'Subscription', 'brand', [
+      ['Family Care Plan: unlimited GP consults, 4 members', '₹199 / month'], ['Chronic care: diabetes, BP, mother and child', '₹299–499 / month'],
+      ['InstaFit plan', '₹99 / month'], ['InstaWell mind and nutrition', '₹149 / month']]],
+    ['sparkles', 'Beauty and products', 'Per use + margin', 'accent', [
+      ['Skin or cosmetic doctor consult', '₹299'], ['Personal skin-care regimen', '₹99'],
+      ['Products matched to scan results', 'Retail margin'], ['Beauty services booked through agent', 'Commission']]],
+    ['building', 'Platform and sponsors', 'B2B', 'dark', [
+      ['NGO platform plan, per active agent', '₹ / agent / month'], ['CSR-sponsored camps and free-consult pools', 'Per beneficiary'],
+      ['Sponsor impact dashboard and reports', 'Annual fee'], ['White-label for partner hospitals', 'Licence']]],
+  ];
+
+  const layers = [
+    ['Apps', 'One codebase, five faces', '', [
+      ['Agent app', 'Android · iOS · offline-first'], ['Patient app', 'Android · iOS · web'], ['Doctor console', 'Web · tablet'], ['NGO console', 'Web · mobile'], ['HNI admin', 'Web']]],
+    ['Gateway', 'One front door', '', [
+      ['API gateway', 'Routing, rate limits'], ['Single sign-on', 'Mobile OTP, roles'], ['NGO-scoped access', 'Each NGO sees only its own'], ['Audit log', 'Who saw and changed what']]],
+    ['Shared core', 'New — built once', 'new', [
+      ['Identity and hierarchy', 'HNI → NGO → agent → patient'], ['Patient record', 'One history for all modules'], ['Consult queue and dispatch', 'Next-available doctor'],
+      ['Payments and share ledger', 'UPI, cash, wallet, splits'], ['Catalogue and orders', 'Services, prices, products'], ['Scan Hub', 'All scans, one result format'],
+      ['Notifications', 'WhatsApp, SMS, push'], ['Reports', 'Dashboards per role']]],
+    ['Existing apps', 'Kept, plugged in as modules', '', [
+      ['InstaPraxis', 'Consult, scribe, Rx'], ['InstaPraxis Pharmacy', 'Queue, medicines'], ['InstaFields', 'Location, visits'], ['HNI SkinIQ', 'Skin and hair'], ['InstaFit', 'Fitness'], ['InstaWell', 'Programmes']]],
+    ['AI services', 'Runs on dedicated GPU', '', [
+      ['22-language scribe', 'Speech → clinical note'], ['Scan models', 'Skin, hair, vitals'], ['Document reader', 'Old papers → history'], ['Prescription translation', 'Print in any language'], ['Name masking', 'De-identifies audio for training'], ['GPU job queue', 'Smooths peak load']]],
+    ['Data', 'Private by design', '', [
+      ['PostgreSQL', 'Row-level security per NGO'], ['Redis', 'Queue, presence, live location'], ['Backblaze storage', 'Recordings in two buckets, scans, PDFs'], ['Event stream', 'Modules stay in sync'], ['Analytics store', 'Fast dashboards']]],
+    ['Infrastructure', 'Start with existing capacity', '', [
+      ['Existing servers', 'Docker on Ubuntu'], ['Existing GPU', 'Scribe and scans today'], ['More GPU nodes', 'Added as volume grows'], ['Video relay and CDN', 'Calls on weak networks'], ['Backups and monitoring', 'Daily, alerting']]],
+  ];
+
+  App.register('blueprint', {
+    label: 'Platform blueprint', sub: 'Design, services, architecture', icon: 'layers', color: '#0B6B58',
+    render() {
+      return `
+<section class="hero">
+  <div class="hero-grid">
+    <div>
+      <span class="eyebrow"><i style="background:var(--mint)"></i>Platform design · concept</span>
+      <h1>Total wellness, delivered to <em>every doorstep</em>.</h1>
+      <p>One platform that unites InstaPraxis, InstaPraxis Pharmacy, InstaFit, HNI SkinIQ, InstaWell and InstaFields. Run by Hospital Networks India, carried into homes by NGO field agents, powered by InstaDataHelp AI Services.</p>
+      <div class="hero-chips">
+        <span>${icon('layers', 14)} 6 apps, one login</span><span>${icon('grid', 14)} 5 role dashboards</span>
+        <span>${icon('lang', 14)} 22-language AI scribe</span><span>${icon('mobile', 14)} Web · Android · iOS</span>
+      </div>
+      <div class="row wrap">
+        <a class="btn lg" href="#admin">Explore the dashboards ${icon('arrow', 16)}</a>
+        <a class="btn lg ghost" href="#" data-scroll="bp-paid">See what is paid</a>
+      </div>
+    </div>
+    <div class="role-tiles">
+      ${roles.map((r) => `<a class="role-tile" href="#${r[0]}" style="--c:${r[2]}"><span class="rt-ic">${icon(r[1], 18)}</span><span><b>${r[3]}</b><span>${r[4]}</span></span>${icon('chevr', 16, 'go')}</a>`).join('')}
+    </div>
+  </div>
+</section>
+
+<section class="bp-sec">
+  <div class="bp-h"><span class="kicker">01 · One platform</span><h2>Six apps become modules of one product</h2>
+    <p>Nothing is rewritten. Each app keeps doing what it does best and joins through a shared core, so a patient, an agent or a doctor signs in once and sees everything.</p></div>
+  <div class="mods">
+    ${mods.map((m) => `<div class="card mod"><div class="mod-ic" style="background:${m[1]}">${icon(m[0], 20)}</div><h3>${m[2]}</h3><div class="role-line">${m[3]}</div><p>${m[4]}</p></div>`).join('')}
+  </div>
+  <div class="core-band">
+    <div><h3>New shared core</h3><p>Built once, used by every module. This is the only genuinely new engineering.</p></div>
+    <div class="core-items">
+      <div>${icon('idcard', 18)}One login and hierarchy</div><div>${icon('history', 18)}One patient record</div>
+      <div>${icon('wallet', 18)}One wallet and share ledger</div><div>${icon('scan', 18)}One Scan Hub</div><div>${icon('chart', 18)}One set of dashboards</div>
+    </div>
+  </div>
+</section>
+
+<section class="bp-sec">
+  <div class="bp-h"><span class="kicker">02 · Roles</span><h2>Who creates whom, and what each one sees</h2>
+    <p>Every account is created by the level above it, so each patient, agent and rupee always traces back to one NGO.</p></div>
+  <div class="chain">
+    <div class="card node" style="--c:#0B6B58"><div class="n-top"><span class="n-ic">${icon('building', 18)}</span><h3>HNI Portal Admin</h3></div>
+      <ul>${li('Registers NGOs and their owners')}${li('Verifies doctor papers, then activates them')}${li('Sets prices and share rules')}</ul>
+      <div class="sees"><b>Sees:</b> the whole network, every NGO, every transaction.</div></div>
+    <div class="card node" style="--c:#4B49C9"><span class="verb">registers →</span><div class="n-top"><span class="n-ic">${icon('pin', 18)}</span><h3>NGO Admin / Owner</h3></div>
+      <ul>${li('Creates agent IDs')}${li('Assigns one area to each agent')}${li('Watches agents on a live map')}</ul>
+      <div class="sees"><b>Sees:</b> own agents, patients, collections and NGO earnings.</div></div>
+    <div class="card node" style="--c:#C96A0A"><span class="verb">creates →</span><div class="n-top"><span class="n-ic">${icon('mobile', 18)}</span><h3>Field Agent</h3></div>
+      <ul>${li('Creates patient IDs at the doorstep')}${li('Connects patients to doctors')}${li('Delivers every other service, collects cash')}</ul>
+      <div class="sees"><b>Sees:</b> own route, patients, cash collected and own share.</div></div>
+    <div class="card node" style="--c:#C2417A"><span class="verb">creates →</span><div class="n-top"><span class="n-ic">${icon('heart', 18)}</span><h3>Patient / Family</h3></div>
+      <ul>${li('Uses the app directly after the first visit')}${li('Pays by UPI when booking alone')}${li('Stays under the same NGO, tagged Direct')}</ul>
+      <div class="sees"><b>Sees:</b> family records, prescriptions, scans and spends.</div></div>
+  </div>
+  <div class="chain-2">
+    <div class="card node" style="--c:#1670C9"><span class="verb">verified by HNI</span><div class="n-top"><span class="n-ic">${icon('steth', 18)}</span><h3>Call-centre Doctor</h3></div>
+      <ul>${li('Goes online; the next patient is assigned automatically')}${li('Consults by video with the AI scribe writing notes')}${li('Chooses the language each prescription prints in')}</ul>
+      <div class="sees"><b>Sees:</b> own queue, consult history and payouts.</div></div>
+    <div class="card node" style="--c:#44524C"><span class="verb">technology partner</span><div class="n-top"><span class="n-ic">${icon('cpu', 18)}</span><h3>InstaDataHelp (InstaPraxis)</h3></div>
+      <ul>${li('Runs and supports the platform for HNI')}${li('Monitors uptime, AI usage and GPU load')}${li('Receives its technology fee from the same ledger')}</ul>
+      <div class="sees"><b>Sees:</b> system health and its fee statement, never patient records.</div></div>
+  </div>
+</section>
+
+<section class="bp-sec">
+  <div class="bp-h"><span class="kicker">03 · Journeys</span><h2>Two ways to reach a doctor, one record behind both</h2></div>
+  <div class="journeys">
+    <div class="card" style="--c:#C96A0A"><div class="row between wrap"><h3>Through the agent, at home</h3><span class="chip accent">${icon('mobile', 13)} Agent</span></div>
+      <ol class="steps">
+        <li><b>Agent visits</b> the home on the area route.</li>
+        <li><b>Registers the patient</b> or opens the existing ID.</li>
+        <li><b>Taps Connect.</b> The request joins the doctor queue.</li>
+        <li><b>Next free doctor accepts</b> and video starts on its own.</li>
+        <li><b>Scribe writes the notes;</b> the prescription prints in the patient's language.</li>
+        <li><b>Agent collects cash.</b> Every share is logged instantly.</li>
+      </ol>
+      <div class="pay-strip">${icon('coins', 16)} <span><b>Cash only.</b> No online payment. The app records what the agent collected and who earns what.</span></div></div>
+    <div class="card" style="--c:#C2417A"><div class="row between wrap"><h3>Directly, from the patient's phone</h3><span class="chip" style="background:#FBE9F1;color:#96285a">${icon('heart', 13)} Direct</span></div>
+      <ol class="steps">
+        <li><b>Patient opens the app</b> with the ID the agent created.</li>
+        <li><b>Picks</b> the next available doctor or a time slot.</li>
+        <li><b>Pays by UPI.</b></li>
+        <li><b>Joins the same queue,</b> same doctors, same record.</li>
+        <li><b>Prescription arrives</b> in the app and on WhatsApp.</li>
+        <li><b>Credited to the same NGO,</b> tagged Direct.</li>
+      </ol>
+      <div class="pay-strip">${icon('rupee', 16)} <span><b>UPI only.</b> The NGO still earns a share because the patient is theirs for life.</span></div></div>
+  </div>
+</section>
+
+<section class="bp-sec">
+  <div class="bp-h"><span class="kicker">04 · Doctor dispatch</span><h2>Doctors are assigned the way a cab is</h2>
+    <p>No one picks a doctor by hand. The queue finds the next free doctor who speaks the patient's language, and the call starts the moment they accept.</p></div>
+  <div class="flow">
+    ${[['plus', 'Request', 'Agent or patient asks for a doctor. It enters one shared queue.'],
+       ['users', 'Match', 'Language and speciality first, then whoever has waited longest.'],
+       ['bell', 'Ring', "That doctor's console shows the patient for 30 seconds."],
+       ['video', 'Accept', 'Video opens automatically on both sides. Scribe starts.'],
+       ['route', 'Pass or timeout', 'The request moves to the next doctor. Nobody is left waiting.']]
+      .map((f, i) => `<div class="flow-step"><div class="row between"><span class="f-ic">${icon(f[0], 16)}</span><span class="f-n">0${i + 1}</span></div><h4>${f[1]}</h4><p>${f[2]}</p></div>`).join('')}
+  </div>
+</section>
+
+<section class="bp-sec" id="bp-paid">
+  <div class="bp-h"><span class="kicker">05 · Paid services</span><h2>What is paid, and what stays free</h2>
+    <p>Six revenue lines. Per-use services bring people in; memberships, refills and programmes bring them back every month. Prices shown are indicative.</p></div>
+  <div class="svc-grid">
+    ${svc.map((s) => `<div class="card svc"><div class="svc-top"><span class="svc-ic">${icon(s[0], 18)}</span><span class="chip ${s[3]}">${s[2]}</span></div><h3>${s[1]}</h3><ul>${s[4].map((r) => `<li><span>${r[0]}</span><b>${r[1]}</b></li>`).join('')}</ul></div>`).join('')}
+  </div>
+  <div class="free-band"><strong>Free forever</strong>
+    ${['Patient ID and family profiles', 'Health record locker', 'Scanning old papers into history', 'Basic skin scan', 'Reminders and health tips', 'Prescription download and QR check'].map((t) => `<span class="chip brand">${icon('check', 12)} ${t}</span>`).join('')}
+  </div>
+</section>
+
+<section class="bp-sec">
+  <div class="bp-h"><span class="kicker">06 · Revenue</span><h2>How every rupee is shared</h2>
+    <p>One ledger splits each payment by rule the moment it is logged. The percentages below are illustrative; HNI sets them per service, per channel and per NGO.</p></div>
+  <div class="money">
+    ${chartCard({ id: 'bp-split-agent', title: 'GP consult through agent — ₹100 cash', sub: 'Illustrative split, in rupees' })}
+    ${chartCard({ id: 'bp-split-direct', title: 'GP consult booked direct — ₹150 UPI', sub: 'Illustrative split, in rupees. No agent share.' })}
+  </div>
+  <div class="earners">
+    <div class="card earner"><h3><span class="n-ic" style="width:34px;height:34px;border-radius:11px;background:#4B49C9;color:#fff;display:grid;place-items:center">${icon('pin', 16)}</span>NGOs earn</h3>
+      <ul>${li('A share of every service their agents deliver')}${li('A smaller share of every direct booking by their patients, for life')}${li('A share of each membership renewal')}${li('Agents earn per service, visible in their app')}</ul></div>
+    <div class="card earner"><h3><span class="n-ic" style="width:34px;height:34px;border-radius:11px;background:#0B6B58;color:#fff;display:grid;place-items:center">${icon('building', 16)}</span>HNI earns</h3>
+      <ul>${li('Platform share on every consultation and scan')}${li('Margins on medicines and lab tests')}${li('Membership and programme subscriptions')}${li('CSR and sponsor-funded programmes')}</ul></div>
+    <div class="card earner"><h3><span class="n-ic" style="width:34px;height:34px;border-radius:11px;background:#44524C;color:#fff;display:grid;place-items:center">${icon('cpu', 16)}</span>InstaDataHelp earns</h3>
+      <ul>${li('Technology fee on every transaction')}${li('Platform plan per active agent, monthly')}${li('AI usage: scribe minutes and scans')}${li('Build and support retainers')}</ul></div>
+  </div>
+  <div class="callout"><span class="c-ic">${icon('wallet', 18)}</span><div><h3>Cash without leakage: the NGO wallet</h3>
+    Each NGO keeps a prepaid wallet with HNI. When an agent logs a cash service, the platform's share is debited from that wallet immediately and the agent hands the rest to the NGO. A low wallet triggers alerts; an empty one pauses agent services while direct UPI bookings carry on. HNI never chases cash.</div></div>
+</section>
+
+<section class="bp-sec">
+  <div class="bp-h"><span class="kicker">07 · Architecture</span><h2>Built on existing infrastructure</h2>
+    <p>The platform runs on the infrastructure the existing apps already use and adds one shared core in the middle. Server and GPU capacity are added as volume grows.</p></div>
+  <div class="arch">
+    ${layers.map((l) => `<div class="layer ${l[2]}"><div class="layer-l"><b>${l[0]}</b><span>${l[1]}</span></div><div class="layer-b">${l[3].map((b) => `<span>${b[0]}<small>${b[1]}</small></span>`).join('')}</div></div>`).join('')}
+    <div class="arch-ext">Connects to <span>UPI payment gateway</span><span>WhatsApp and SMS</span><span>Pharmacy and lab partners</span><span>ABDM / ABHA (optional)</span></div>
+  </div>
+  <div class="principles">
+    <div class="card"><span class="p-ic">${icon('layers', 16)}</span><h3>Integrate, do not rewrite</h3><p>Each app keeps its code and joins through single sign-on and shared APIs.</p></div>
+    <div class="card"><span class="p-ic">${icon('history', 16)}</span><h3>One patient, one record</h3><p>A scan, a consult and a refill all land in the same history.</p></div>
+    <div class="card"><span class="p-ic">${icon('rupee', 16)}</span><h3>One ledger</h3><p>Cash or UPI, every payment is one entry, split by rule, visible to each role.</p></div>
+    <div class="card"><span class="p-ic">${icon('wifi', 16)}</span><h3>Made for weak networks</h3><p>The agent app works offline and syncs later; video falls back to audio.</p></div>
+  </div>
+  <p class="note" style="margin-top:12px">${icon('mobile', 14)} Android and iOS: one responsive web codebase wrapped as store apps, with native add-ons for camera, push and the agent's on-duty location.</p>
+</section>
+
+<section class="bp-sec">
+  <div class="bp-h"><span class="kicker">08 · Recordings and training data</span><h2>Every consultation recorded, and a masked copy kept apart for training</h2>
+    <p>Each call is stored twice in Backblaze: the original for the medical record, and a second copy with names and identifying details masked in the audio itself, held in a separate bucket to train the scribe.</p></div>
+  <div class="flow" style="--c-doctor:#0B6B58">
+    ${[['mic', 'Record', 'Every consultation is recorded from the moment the doctor accepts.'],
+       ['db', 'Store the original', 'Encrypted and saved to Backblaze under the patient and consult ID.'],
+       ['eye', 'Find the details', 'The scribe transcript pinpoints names, phone numbers, addresses and IDs, with timestamps.'],
+       ['lock', 'Mask', 'Those moments are replaced by a tone in the audio and by tags in the transcript.'],
+       ['cpu', 'Store for training', 'The masked copy goes to a separate bucket under a random ID, with no link back.']]
+      .map((f, i) => `<div class="flow-step"><div class="row between"><span class="f-ic" style="background:var(--brand-50);color:var(--brand)">${icon(f[0], 16)}</span><span class="f-n">0${i + 1}</span></div><h4>${f[1]}</h4><p>${f[2]}</p></div>`).join('')}
+  </div>
+  <div class="rec-grid">
+    <div class="card bucket"><div class="row between wrap"><h3>${icon('db', 16)} Bucket 1 · Clinical recordings</h3><span class="chip info">Original</span></div>
+      <div class="wave">${wave(false)}</div>
+      <p class="tx">“Hello doctor, I am <mark class="pii">Sunita Devi</mark>. I have had fever for two days. I live in <mark class="pii">Ward 12, Bally</mark>.”</p>
+      <ul>${li('Full audio and video, filed against the patient record')}${li('Opened only by the treating doctor and HNI audit')}${li('Own access key, encrypted, kept as long as medical records require')}</ul></div>
+    <div class="card bucket"><div class="row between wrap"><h3>${icon('cpu', 16)} Bucket 2 · Training set</h3><span class="chip dark">Masked</span></div>
+      <div class="wave">${wave(true)}</div>
+      <p class="tx">“Hello doctor, I am <mark class="msk">NAME</mark>. I have had fever for two days. I live in <mark class="msk">PLACE</mark>.”</p>
+      <ul>${li('Masked audio, masked transcript, language and speciality labels')}${li('Random ID only: no patient, agent or doctor names')}${li('Separate bucket and key, used only by the InstaDataHelp AI team')}</ul></div>
+  </div>
+  <p class="note" style="margin-top:12px">${icon('shield', 14)} A voice can still identify a person after names are removed, so the training bucket stays access-controlled. Voice alteration can be added for stronger anonymity. Calls without training consent are recorded but never copied to bucket 2.</p>
+</section>
+
+<section class="bp-sec">
+  <div class="bp-h"><span class="kicker">09 · Guardrails</span><h2>Rules the design already respects</h2></div>
+  <div class="guards">
+    ${[['Telemedicine guidelines', "Doctor's registration number on every prescription, patient consent recorded, restricted medicines blocked in the prescription builder."],
+       ['Doctor verification', 'Degree, medical council registration and ID are checked by HNI before a doctor can go online.'],
+       ['Data protection (DPDP Act)', "Consent in the patient's language, access limited by role and NGO, full audit trail, deletion on request."],
+       ['Scans are screening aids', 'Scan results are labelled as wellness screening. Anything clinical is confirmed by a doctor.'],
+       ['Agent location', "Tracked only while on duty, with the agent's consent, and visible only to their own NGO."],
+       ['Fee structure', 'The patient pays the platform. Doctors receive a professional fee and NGOs a field-service fee. The structure is reviewed by legal counsel before launch.'],
+       ['Medicines', 'Dispensed and billed through licensed pharmacy partners.'],
+       ['Recording and training consent', 'Every call is recorded. Consent is taken at registration and at the start of each call, in the patient\'s language, and separately covers use of the masked copy for training.']]
+      .map((g) => `<div class="guard">${icon('shield', 18)}<div><b>${g[0]}</b>${g[1]}</div></div>`).join('')}
+  </div>
+</section>
+
+<section class="bp-sec">
+  <div class="bp-h"><span class="kicker">10 · Build order</span><h2>Three phases, revenue from the first</h2></div>
+  <div class="phases">
+    <div class="card phase"><span class="ph-n">Phase 1</span><h3>The consult loop</h3>
+      <ul>${li('Single sign-on and the role hierarchy')}${li('HNI admin: NGO and doctor onboarding')}${li('NGO console with live agent map')}${li('Agent app: register, connect, cash log')}${li('Doctor console: queue, video, scribe, multilingual prescription')}${li('Patient app: records, direct booking with UPI')}${li('Consult recording to Backblaze')}${li('Share ledger, first version')}</ul></div>
+    <div class="card phase"><span class="ph-n">Phase 2</span><h3>Services and money</h3>
+      <ul>${li('Scan Hub: SkinIQ, vitals, history scan')}${li('Medicine and lab orders with partners')}${li('NGO wallet, settlements and payouts')}${li('Family Care Plan and renewals')}${li('WhatsApp delivery of prescriptions')}${li('Name-masking pipeline and training bucket')}</ul></div>
+    <div class="card phase"><span class="ph-n">Phase 3</span><h3>Growth</h3>
+      <ul>${li('InstaFit and InstaWell programmes')}${li('Products recommended and sold after scans')}${li('CSR sponsor portal and impact reports')}${li('More GPU capacity for scribe and scans')}${li('Deeper analytics per district and service')}</ul></div>
+  </div>
+</section>`;
+    },
+    mount(el) {
+      const fmt = (v) => '₹' + v;
+      Charts.seg($('#bp-split-agent', el), { fmt, parts: [
+        { name: 'Doctor', value: 40, color: C.doctor }, { name: 'NGO', value: 15, color: C.ngo }, { name: 'HNI', value: 20, color: C.hni },
+        { name: 'InstaDataHelp', value: 10, color: C.idh, ink: '#0b0b0b' }, { name: 'Agent', value: 15, color: C.agent }] });
+      Charts.seg($('#bp-split-direct', el), { fmt, parts: [
+        { name: 'Doctor', value: 60, color: C.doctor }, { name: 'NGO', value: 30, color: C.ngo }, { name: 'HNI', value: 39, color: C.hni },
+        { name: 'InstaDataHelp', value: 21, color: C.idh, ink: '#0b0b0b' }] });
+    },
+  });
+})();
+
+/* HNI Portal Admin — network overview, NGOs, doctor verification, finance */
+(function () {
+  const C = { doctor: '#257de0', ngo: '#f47230', hni: '#00b894', idh: '#f2a600' };
+  const ngos = [
+    ['Asha Kiran Samiti', 'Patna, Bihar', 31, '16,210', '2,140', '460', '₹8.9L', '₹2.60L', '₹1,12,000', 'good', 'Active'],
+    ['Gram Arogya Trust', 'Nadia, West Bengal', 24, '12,480', '1,720', '372', '₹7.1L', '₹2.10L', '₹64,500', 'good', 'Active'],
+    ['Seva Sankalp Foundation', 'Howrah, West Bengal', 18, '9,840', '1,386', '318', '₹6.2L', '₹1.84L', '₹22,400', 'warn', 'Low wallet'],
+    ['Jeevan Jyoti Sewa Sansthan', 'Varanasi, Uttar Pradesh', 22, '8,905', '1,268', '244', '₹5.4L', '₹1.58L', '₹48,200', 'good', 'Active'],
+    ['Sahyog Health Collective', 'Cuttack, Odisha', 15, '6,120', '902', '161', '₹3.8L', '₹1.12L', '₹31,900', 'good', 'Active'],
+    ['Nirmal Seva Kendra', 'Ranchi, Jharkhand', 12, '2,340', '540', '84', '₹2.3L', '₹0.67L', '₹9,100', 'info', 'New'],
+  ];
+  const palette = ['#0B6B58', '#4B49C9', '#C96A0A', '#1670C9', '#C2417A', '#2F8F5B'];
+  const verify = [
+    ['Dr. Sameer Ansari', 'General Medicine · MBBS', 'Bihar Medical Council · Reg. 45127', [['Degree', 'good'], ['Council registration', 'good'], ['Photo ID', 'good'], ['Indemnity', 'good']], 'Ready to approve', 'good', 'Submitted yesterday'],
+    ['Dr. Kavita Rao', 'Dermatology · MD (DVL)', 'Karnataka Medical Council · Reg. 98214', [['Degree', 'good'], ['Council registration', 'good'], ['Photo ID', 'good'], ['Indemnity', 'warn']], '1 document pending', 'warn', 'Submitted 2 hours ago'],
+    ['Dr. Meenakshi Pillai', 'Paediatrics · MD', 'Tamil Nadu Medical Council · Reg. 110342', [['Degree', 'good'], ['Council registration', 'crit'], ['Photo ID', 'good'], ['Indemnity', 'good']], 'Name mismatch on registration', 'crit', 'Submitted 3 days ago'],
+  ];
+  const stIc = { good: 'check', warn: 'clock', crit: 'x' };
+  const txns = [
+    ['10:42', 'T-88213', 'Seva Sankalp', 'Rina Das', 'HNI-SSF-004812', 'GP consult', 'Agent', '₹100', 'Cash', '40 / 15 / 15 / 20 / 10'],
+    ['10:39', 'T-88212', 'Asha Kiran', '—', 'HNI-AKS-012077', 'GP consult', 'Direct', '₹150', 'UPI', '60 / 30 / — / 39 / 21'],
+    ['10:37', 'T-88211', 'Gram Arogya', 'Tapan Sarkar', 'HNI-GAT-008455', 'Medicines', 'Agent', '₹340', 'Cash', '— / 16 / 13 / 16 / 8'],
+    ['10:31', 'T-88210', 'Jeevan Jyoti', 'Sunil Yadav', 'HNI-JJS-003391', 'Skin scan report', 'Agent', '₹49', 'Cash', '— / 12 / 7 / 17 / 13'],
+    ['10:28', 'T-88209', 'Seva Sankalp', '—', 'HNI-SSF-002204', 'Family Care Plan', 'Direct', '₹199', 'UPI', '— / 40 / — / 119 / 40'],
+  ];
+  const chan = (c) => `<span class="chip ${c === 'Agent' ? 'accent' : 'info'}">${c}</span>`;
+
+  App.register('admin', {
+    label: 'HNI Portal Admin', sub: 'Network, doctors, finance', icon: 'building', color: '#0B6B58',
+    render() {
+      return viewHead({
+        eyebrow: 'HNI · Portal Admin', title: 'Network overview', sub: '38 NGOs · 612 agents · 120 doctors · last 30 days',
+        actions: `<span class="select">${icon('cal', 14)} Last 30 days</span><span class="select">${icon('pin', 14)} All states</span><button class="btn">${icon('plus', 15)} Register NGO</button>`,
+        tabs: [['ad-over', 'Overview'], ['ad-ngos', 'NGOs'], ['ad-docs', 'Doctors'], ['ad-rec', 'Recordings'], ['ad-fin', 'Finance']],
+      }) + `
+<section id="ad-over">
+  <div class="kpis">
+    ${kpi({ label: 'Gross revenue', value: '₹48.6L', delta: '12.4%', spark: [31, 33, 32, 36, 38, 37, 41, 43, 42, 45, 47, 48.6], ic: 'rupee' })}
+    ${kpi({ label: 'Consultations', value: '21,480', delta: '9.1%', spark: [15, 16, 16, 17, 18, 18, 19, 19, 20, 20, 21, 21.5], ic: 'video' })}
+    ${kpi({ label: 'Patients', value: '1,84,320', delta: '6.8%', spark: [150, 154, 158, 161, 165, 168, 171, 174, 177, 180, 182, 184], ic: 'users' })}
+    ${kpi({ label: 'Active NGOs', value: '38', note: '3 joined this month', ic: 'building' })}
+    ${kpi({ label: 'Agents on field', value: '487 <small>of 612</small>', note: '80% on duty', ic: 'pin' })}
+    ${kpi({ label: 'Doctor wait time', value: '1m 42s', delta: '18s', dir: 'down', good: true, vs: 'faster', ic: 'clock' })}
+  </div>
+  <div class="grid" style="margin-top:16px">
+    ${chartCard({ id: 'ad-trend', cls: 's8', title: 'Monthly revenue by booking channel', sub: 'Gross, ₹ lakh · April to November 2026', legend: lg('#257de0', 'Through agent') + lg('#f47230', 'Direct') })}
+    <div class="card s4">
+      <div class="card-h"><div><h3>Doctor call centre</h3><p class="sub">Right now</p></div><span class="chip good"><span class="dot live"></span> Live</span></div>
+      <div class="ops">
+        <div class="op"><b>7</b><span>Patients in queue</span></div><div class="op"><b>31</b><span>In consultation</span></div>
+        <div class="op"><b>15</b><span>Doctors free</span></div><div class="op"><b>46 <small style="font-size:12px;color:var(--ink-3)">/ 120</small></b><span>Doctors online</span></div>
+      </div>
+      <div class="lang-rows"><div class="kpi-l">Waiting, by language</div>
+        ${[['Hindi', 3], ['Bengali', 2], ['Odia', 1], ['Maithili', 1]].map((l) => `<div class="lang-row"><span>${l[0]}</span><div class="meter"><i style="width:${(l[1] / 3) * 100}%"></i></div><b>${l[1]}</b></div>`).join('')}
+      </div>
+    </div>
+    ${chartCard({ id: 'ad-split', cls: 's7', title: 'Where each rupee went', sub: 'Share of ₹48.6L gross, last 30 days', extra: `
+      <div class="rule-tbl"><div class="row between" style="margin:18px 0 6px"><div class="kpi-l">Share rules · illustrative until finalised</div><button class="btn xs ghost">${icon('settings', 13)} Edit rules</button></div>
+      <div style="overflow-x:auto"><table class="tbl compact"><thead><tr><th>Service</th><th>Channel</th><th class="r">Doctor</th><th class="r">NGO</th><th class="r">Agent</th><th class="r">HNI</th><th class="r">InstaDataHelp</th></tr></thead><tbody>
+        <tr><td>GP consult</td><td>${chan('Agent')}</td><td class="r">40%</td><td class="r">15%</td><td class="r">15%</td><td class="r">20%</td><td class="r">10%</td></tr>
+        <tr><td>GP consult</td><td>${chan('Direct')}</td><td class="r">40%</td><td class="r">20%</td><td class="r">—</td><td class="r">26%</td><td class="r">14%</td></tr>
+        <tr><td>Medicine margin</td><td>${chan('Agent')}</td><td class="r">—</td><td class="r">30%</td><td class="r">25%</td><td class="r">30%</td><td class="r">15%</td></tr>
+        <tr><td>Scan report</td><td>${chan('Agent')}</td><td class="r">—</td><td class="r">25%</td><td class="r">15%</td><td class="r">35%</td><td class="r">25%</td></tr>
+      </tbody></table></div></div>` })}
+    ${chartCard({ id: 'ad-svc', cls: 's5', title: 'Revenue by service', sub: 'Gross, ₹ lakh, last 30 days' })}
+  </div>
+</section>
+
+<section class="sec" id="ad-ngos">
+  <div class="sec-h"><h2>NGOs</h2><p>Top 6 of 38 by revenue. Open any row for agents, patients and transactions.</p></div>
+  <div class="card"><div class="tbl-wrap"><table class="tbl">
+    <thead><tr><th>NGO</th><th class="r">Agents</th><th class="r">Patients</th><th class="r">Consults · agent</th><th class="r">Consults · direct</th><th class="r">Gross</th><th class="r">NGO + agent share</th><th class="r">Wallet</th><th>Status</th></tr></thead>
+    <tbody>${ngos.map((n, i) => `<tr><td><div class="who">${avatar(n[0], palette[i], 'sm')}<div><b>${n[0]}</b><span>${n[1]}</span></div></div></td><td class="r">${n[2]}</td><td class="r">${n[3]}</td><td class="r">${n[4]}</td><td class="r">${n[5]}</td><td class="r"><b>${n[6]}</b></td><td class="r">${n[7]}</td><td class="r">${n[8]}</td><td><span class="chip ${n[9]}">${icon(n[9] === 'warn' ? 'clock' : n[9] === 'info' ? 'sparkles' : 'check', 12)} ${n[10]}</span></td></tr>`).join('')}</tbody>
+  </table></div></div>
+</section>
+
+<section class="sec" id="ad-docs">
+  <div class="sec-h"><h2>Doctors</h2><p>A doctor goes online only after HNI checks their papers.</p></div>
+  <div class="grid">
+    <div class="card s7">
+      <div class="card-h"><div><h3>Verification queue</h3><p class="sub">3 applications waiting</p></div><button class="btn sm ghost">${icon('userplus', 14)} Invite doctor</button></div>
+      <div class="verify">
+        ${verify.map((v, i) => `<div class="vf">${avatar(v[0], ['#1670C9', '#C2417A', '#C96A0A'][i])}
+          <div><b>${v[0]}</b> <span class="meta">· ${v[1]}</span><div class="meta">${v[2]} · ${v[6]}</div>
+            <div class="docs">${v[3].map((d) => `<span class="chip ${d[1]}">${icon(stIc[d[1]], 12)} ${d[0]}</span>`).join('')}</div></div>
+          <div class="row" style="flex-direction:column;align-items:flex-end;gap:6px"><span class="chip ${v[5]}">${v[4]}</span><button class="btn xs ${v[5] === 'good' ? '' : 'ghost'}">${v[5] === 'good' ? 'Approve' : 'Review papers'}</button></div>
+        </div>`).join('')}
+      </div>
+    </div>
+    <div class="card s5">
+      <div class="card-h"><div><h3>Doctors this month</h3><p class="sub">Consults, rating and payout</p></div></div>
+      <div style="overflow-x:auto"><table class="tbl compact"><thead><tr><th>Doctor</th><th class="r">Consults</th><th class="r">Rating</th><th class="r">Payout</th></tr></thead><tbody>
+        ${[['Dr. Ananya Sen', 'General Medicine · BN HI EN', '612', '4.8', '₹27,140'], ['Dr. Rohan Mehta', 'Dermatology · HI EN GU', '344', '4.9', '₹41,280'], ['Dr. Farah Khan', "Women's health · HI UR EN", '398', '4.7', '₹47,760'], ['Dr. Arjun Nair', 'Paediatrics · ML TA EN', '281', '4.8', '₹33,720'], ['Dr. Priya Iyer', 'General Medicine · TA HI EN', '566', '4.6', '₹25,010']]
+          .map((d) => `<tr><td><div class="who"><div><b>${d[0]}</b><span>${d[1]}</span></div></div></td><td class="r">${d[2]}</td><td class="r">${d[3]}</td><td class="r"><b>${d[4]}</b></td></tr>`).join('')}
+      </tbody></table></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="ad-rec">
+  <div class="sec-h"><h2>Recordings</h2><p>Every consultation is stored in Backblaze; a name-masked copy goes to a separate training bucket.</p></div>
+  <div class="grid">
+    <div class="card s5">
+      <div class="card-h"><div><h3>Consult recordings</h3><p class="sub">Last 30 days · 21,480 consultations</p></div><span class="chip brand">${icon('db', 12)} Backblaze</span></div>
+      <div class="ops">
+        <div class="op"><b>21,480</b><span>Recorded and stored</span></div><div class="op"><b>20,912</b><span>Masked, in training set</span></div>
+        <div class="op"><b>318</b><span>Masking in progress</span></div><div class="op"><b>250</b><span>Held back · no training consent</span></div>
+      </div>
+      <div class="lang-rows"><div class="kpi-l">Storage used</div>
+        <div class="lang-row" style="grid-template-columns:150px minmax(0,1fr) 56px"><span>Clinical recordings</span><div class="meter"><i style="width:100%"></i></div><b>1.42 TB</b></div>
+        <div class="lang-row" style="grid-template-columns:150px minmax(0,1fr) 56px"><span>Training set (masked)</span><div class="meter"><i style="width:27%"></i></div><b>0.38 TB</b></div>
+      </div>
+    </div>
+    <div class="card s7">
+      <div class="card-h"><div><h3>Latest recordings</h3><p class="sub">The training copy carries a random ID and no names</p></div><button class="btn sm ghost">${icon('settings', 14)} Masking rules</button></div>
+      <div class="tbl-wrap"><table class="tbl" style="min-width:560px">
+        <thead><tr><th>Consult</th><th>Language</th><th class="r">Length</th><th>Original</th><th>Training copy</th><th>Training ID</th></tr></thead>
+        <tbody>${[['C-88213', 'Bengali', '6:48', 'good', 'Stored', 'warn', 'Masking', '—'], ['C-88212', 'Hindi', '5:12', 'good', 'Stored', 'good', '7 details masked', 'tr-9f3a-c21e'], ['C-88207', 'Odia', '8:03', 'good', 'Stored', 'good', '4 details masked', 'tr-41bd-07aa'], ['C-88204', 'Maithili', '4:37', 'good', 'Stored', 'line', 'No consent · skipped', '—'], ['C-88201', 'Hindi', '7:20', 'good', 'Stored', 'good', '9 details masked', 'tr-d2e8-5b90']]
+          .map((r) => `<tr><td class="num nw"><b>${r[0]}</b></td><td>${r[1]}</td><td class="r">${r[2]}</td><td><span class="chip ${r[3]}">${icon('check', 12)} ${r[4]}</span></td><td><span class="chip ${r[5]}">${r[5] === 'good' ? icon('lock', 12) : r[5] === 'warn' ? icon('clock', 12) : ''} ${r[6]}</span></td><td class="num nw muted">${r[7]}</td></tr>`).join('')}</tbody>
+      </table></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="ad-fin">
+  <div class="sec-h"><h2>Finance</h2><p>Every payment is one ledger entry, split by rule at the moment it is logged.</p></div>
+  <div class="grid">
+    <div class="card s12">
+      <div class="card-h"><div><h3>Next payout run</h3><p class="sub">Friday, 11 December 2026</p></div><button class="btn sm">Review and run payouts</button></div>
+      <div class="payouts">
+        <div class="po"><span class="po-ic">${icon('steth', 16)}</span><div><b>Doctors</b><span>118 doctors · weekly fees</span></div><strong>₹4,62,300</strong></div>
+        <div class="po"><span class="po-ic">${icon('pin', 16)}</span><div><b>NGOs</b><span>Share on direct UPI bookings</span></div><strong>₹1,08,450</strong></div>
+        <div class="po"><span class="po-ic">${icon('cpu', 16)}</span><div><b>InstaDataHelp</b><span>Technology fee, this week</span></div><strong>₹1,14,200</strong></div>
+        <div class="po"><span class="po-ic">${icon('wallet', 16)}</span><div><b>Wallet top-ups in</b><span>This week, 29 NGOs</span></div><strong>₹6,80,000</strong></div>
+      </div>
+    </div>
+    <div class="card s12">
+      <div class="card-h"><div><h3>Latest transactions</h3><p class="sub">Split shown in rupees: Doctor / NGO / Agent / HNI / InstaDataHelp</p></div><button class="btn sm ghost">${icon('download', 14)} Export</button></div>
+      <div class="tbl-wrap"><table class="tbl">
+        <thead><tr><th>Time</th><th>NGO · Agent</th><th>Patient ID</th><th>Service</th><th>Channel</th><th class="r">Amount</th><th>Paid by</th><th class="r">Split (₹)</th></tr></thead>
+        <tbody>${txns.map((t) => `<tr><td class="num nw">${t[0]}<div class="muted" style="font-size:11px">${t[1]}</div></td><td><div class="who"><div><b>${t[2]}</b><span>${t[3]}</span></div></div></td><td class="num nw">${t[4]}</td><td>${t[5]}</td><td>${chan(t[6])}</td><td class="r"><b>${t[7]}</b></td><td>${t[8]}</td><td class="r nw">${t[9]}</td></tr>`).join('')}</tbody>
+      </table></div>
+    </div>
+  </div>
+</section>`;
+    },
+    mount(el) {
+      Charts.line($('#ad-trend', el), {
+        title: 'Monthly revenue by booking channel', total: true, fmt: lakh, tickFmt: (v) => v,
+        labels: ['Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov'],
+        series: [{ name: 'Through agent', color: '#257de0', values: [14.2, 17.5, 19.8, 23.1, 26.4, 29.0, 32.6, 35.2] },
+                 { name: 'Direct', color: '#f47230', values: [2.1, 3.0, 4.2, 5.6, 7.4, 9.1, 11.3, 13.4] }],
+      });
+      Charts.seg($('#ad-split', el), { fmt: lakh, parts: [
+        { name: 'Doctors', value: 19.4, color: C.doctor }, { name: 'NGOs and agents', value: 14.1, color: C.ngo },
+        { name: 'HNI', value: 10.2, color: C.hni }, { name: 'InstaDataHelp', value: 4.9, color: C.idh, ink: '#0b0b0b' }] });
+      Charts.hbar($('#ad-svc', el), { fmt: lakh, unit: 'Gross revenue', color: '#257de0', rows: [
+        { label: 'Consultations', value: 21.4 }, { label: 'Medicines', value: 11.2 }, { label: 'Lab tests', value: 6.3 },
+        { label: 'Memberships', value: 5.1 }, { label: 'Scans', value: 2.8 }, { label: 'Beauty and skin', value: 1.8 }] });
+    },
+  });
+})();
+
+/* NGO Admin — live agent map, agent IDs, earnings, ledger */
+(function () {
+  const ST = {
+    consult: { label: 'In consult', color: '#1670C9' },
+    visit: { label: 'On a visit', color: '#0B8A5F' },
+    travel: { label: 'Travelling', color: '#B97A06' },
+    off: { label: 'Offline', color: '#8A948F' },
+  };
+  const AG = [
+    { id: 'SSF-A-0112', name: 'Rina Das', area: 'Bally · Ward 12', st: 'consult', x: 545, y: 92, visits: 9, target: 14, consults: 4, cash: 740, ping: '12 s ago', batt: 64, since: '08:40', trail: [[452, 44], [474, 62], [466, 86], [500, 80], [522, 104], [545, 92]] },
+    { id: 'SSF-A-0103', name: 'Imran Sheikh', area: 'Salkia', st: 'visit', x: 590, y: 372, visits: 11, target: 15, consults: 5, cash: 910, ping: '28 s ago', batt: 81, since: '08:15', trail: [[510, 330], [540, 350], [562, 340], [590, 372]] },
+    { id: 'SSF-A-0107', name: 'Sourav Mondal', area: 'Liluah', st: 'visit', x: 335, y: 215, visits: 8, target: 14, consults: 3, cash: 620, ping: '41 s ago', batt: 47, since: '09:00', trail: [[280, 170], [300, 196], [322, 186], [335, 215]] },
+    { id: 'SSF-A-0121', name: 'Mita Ghosh', area: 'Shibpur', st: 'visit', x: 440, y: 432, visits: 7, target: 12, consults: 3, cash: 560, ping: '1 min ago', batt: 72, since: '08:55', trail: [[330, 440], [362, 452], [400, 444], [440, 432]] },
+    { id: 'SSF-A-0119', name: 'Pooja Shaw', area: 'Belur', st: 'travel', x: 575, y: 228, visits: 6, target: 13, consults: 2, cash: 480, ping: '8 s ago', batt: 58, since: '09:10', trail: [[480, 190], [510, 206], [540, 196], [575, 228]] },
+    { id: 'SSF-A-0098', name: 'Bikash Roy', area: 'Domjur', st: 'off', x: 150, y: 330, visits: 2, target: 12, consults: 0, cash: 0, ping: '52 min ago', batt: 9, since: '09:20', trail: [[90, 300], [120, 318], [150, 330]] },
+  ];
+  const perf = [
+    ['Imran Sheikh', 'Salkia', 88, 131, 74, '₹31,150', '₹5,020', '₹4,880', '₹21,250'],
+    ['Rina Das', 'Bally · Ward 12', 96, 142, 61, '₹28,400', '₹4,690', '₹4,410', '₹19,300'],
+    ['Sourav Mondal', 'Liluah', 74, 118, 49, '₹23,900', '₹3,910', '₹3,720', '₹16,270'],
+    ['Mita Ghosh', 'Shibpur', 69, 104, 52, '₹22,300', '₹3,640', '₹3,480', '₹15,180'],
+    ['Pooja Shaw', 'Belur', 58, 97, 38, '₹18,750', '₹3,050', '₹2,930', '₹12,770'],
+    ['Bikash Roy', 'Domjur', 41, 66, 22, '₹12,600', '₹2,040', '₹1,960', '₹8,600'],
+  ];
+  const ledger = [
+    ['10:42', 'Sunita Devi', 'HNI-SSF-004812', 'GP consult', 'Agent', 'Rina Das', '₹100', 'Cash', '₹15', '₹15', '₹70'],
+    ['10:36', 'Ramesh Mahato', 'HNI-SSF-001930', 'Medicines', 'Agent', 'Rina Das', '₹291', 'Cash', '₹11', '₹14', '₹266'],
+    ['10:28', 'Anjali Kumari', 'HNI-SSF-002204', 'Family Care Plan', 'Direct', '', '₹199', 'UPI', '—', '₹40', '₹159'],
+    ['10:21', 'Md. Salim', 'HNI-SSF-003677', 'GP consult', 'Direct', '', '₹150', 'UPI', '—', '₹30', '₹120'],
+    ['10:14', 'Lakshmi Bera', 'HNI-SSF-000815', 'Skin scan report', 'Agent', 'Imran Sheikh', '₹49', 'Cash', '₹7', '₹12', '₹30'],
+  ];
+  const zones = [
+    ['BALLY', '430,18 668,18 672,150 446,150', 610, 42], ['BELUR', '452,160 676,160 684,292 468,292', 488, 184],
+    ['LILUAH', '262,150 438,158 452,292 300,276 256,214', 286, 178], ['SALKIA', '480,304 684,304 680,436 492,424', 498, 328],
+    ['SHIBPUR', '300,410 478,416 470,505 296,505', 316, 434], ['DOMJUR', '40,262 240,250 286,290 280,400 60,400', 60, 286],
+  ];
+  const baseMap = () => `
+<svg class="base" viewBox="0 0 800 520" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+  <rect width="800" height="520" fill="#EAF0E8"/>
+  <path d="M700 0 C682 80 722 160 692 240 C668 312 702 400 684 520 L800 520 L800 0 Z" fill="#CFE6F2"/>
+  <text x="742" y="330" fill="#7FA9BE" font-size="11" font-weight="700" letter-spacing="2" transform="rotate(84 742 330)">HOOGHLY RIVER</text>
+  <ellipse cx="180" cy="118" rx="48" ry="28" fill="#D9E8D0"/><ellipse cx="620" cy="478" rx="40" ry="22" fill="#D9E8D0"/><ellipse cx="96" cy="452" rx="54" ry="30" fill="#D9E8D0"/>
+  <g fill="none" stroke="#fff" stroke-linecap="round">
+    <g stroke-width="5">
+      <path d="M200 0 L240 150"/><path d="M560 0 C570 80 600 140 590 300"/><path d="M0 300 L250 290"/><path d="M300 276 L480 300"/>
+      <path d="M120 520 L180 400"/><path d="M590 300 L600 520"/><path d="M330 152 L340 420"/><path d="M0 110 L200 80"/>
+    </g>
+    <g stroke-width="11">
+      <path d="M70 0 C130 110 210 190 310 250 S540 370 650 520"/><path d="M0 196 C150 186 300 152 450 152 S640 112 700 100"/>
+      <path d="M0 404 C160 384 320 404 480 420 S640 444 690 432"/><path d="M440 0 C450 120 430 260 458 380 S478 480 468 520"/>
+      <path d="M690 256 L800 248"/>
+    </g>
+  </g>
+  <path d="M0 60 C200 92 380 58 700 40" fill="none" stroke="#B9C4BC" stroke-width="2" stroke-dasharray="8 6"/>
+  ${zones.map((z) => `<polygon points="${z[1]}" fill="#4B49C9" fill-opacity=".06" stroke="#4B49C9" stroke-opacity=".45" stroke-width="1.5" stroke-dasharray="5 5"/><text x="${z[2]}" y="${z[3]}" fill="#5C5AA8" font-size="11" font-weight="800" letter-spacing="1.6">${z[0]}</text>`).join('')}
+  <g id="trail"></g>
+</svg>`;
+
+  App.register('ngo', {
+    label: 'NGO Admin', sub: 'Live map, agents, earnings', icon: 'pin', color: '#4B49C9',
+    render() {
+      return viewHead({
+        eyebrow: 'NGO Admin · Seva Sankalp Foundation', title: 'Field operations', sub: 'Howrah district · 18 agents · 6 areas · Thursday, 10 December 2026',
+        actions: `<span class="select">${icon('cal', 14)} Today</span><button class="btn ghost">${icon('wallet', 15)} Top up wallet</button><button class="btn">${icon('userplus', 15)} Create agent ID</button>`,
+        tabs: [['ng-map', 'Live map'], ['ng-agents', 'Agents'], ['ng-earn', 'Earnings'], ['ng-ledger', 'Ledger']],
+      }) + `
+<div class="kpis">
+  ${kpi({ label: 'Agents on field', value: '14 <small>of 18</small>', note: '3 on leave · 1 offline', ic: 'pin' })}
+  ${kpi({ label: 'Home visits', value: '126', delta: '8%', vs: 'vs yesterday', ic: 'home' })}
+  ${kpi({ label: 'Consults today', value: '58', note: '47 agent · 11 direct', ic: 'video' })}
+  ${kpi({ label: 'Cash collected', value: '₹6,930', note: 'By 14 agents', ic: 'coins' })}
+  ${kpi({ label: 'Earnings, 30 days', value: '₹1.84L', delta: '14%', spark: [118, 124, 131, 129, 140, 146, 151, 158, 163, 170, 177, 184], ic: 'trend' })}
+  ${kpi({ label: 'Wallet balance', value: '₹22,400', note: 'About 5 days left', ic: 'wallet' })}
+</div>
+
+<section class="sec" id="ng-map" style="margin-top:16px">
+  <div class="card map-card">
+    <div class="map">
+      <div class="map-canvas">${baseMap()}
+        ${AG.map((a, i) => `<button class="pin ${a.st === 'off' ? 'off' : ''}" data-i="${i}" style="left:${a.x / 8}%;top:${(a.y / 520) * 100}%;--pc:${ST[a.st].color}" aria-label="${a.name}, ${ST[a.st].label}, ${a.area}">${initials(a.name)}</button>`).join('')}
+      </div>
+      <div class="map-badge"><span class="chip dark"><span class="dot live" style="color:#5EEAD4"></span> Live · every 15 s</span></div>
+      <div class="map-legend">${Object.values(ST).map((s) => `<span><i style="background:${s.color}"></i>${s.label}</span>`).join('')}<span><i style="background:transparent;border:1.5px dashed #4B49C9;border-radius:2px"></i>Assigned area</span></div>
+    </div>
+    <div class="ag-list">
+      <div class="ag-detail" id="pop"></div>
+      <div class="ag-list-h"><div><h3>Agents</h3><p class="sub">Tap one to see today's trail</p></div><span class="chip line">6 of 18</span></div>
+      <div class="ag-rows">
+        ${AG.map((a, i) => `<button class="ag" data-i="${i}">${avatar(a.name, ST[a.st].color)}<span><b>${a.name}</b><span>${a.area}</span></span><span style="text-align:right"><span class="st"><i style="background:${ST[a.st].color}"></i>${ST[a.st].label}</span><span class="num">${a.visits}/${a.target} homes</span></span></button>`).join('')}
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="ng-agents">
+  <div class="sec-h"><h2>Agents</h2><p>Last 30 days. Cash collected splits into agent, NGO and platform shares; the platform share is debited from the wallet.</p></div>
+  <div class="grid">
+    <div class="card s8"><div class="tbl-wrap"><table class="tbl">
+      <thead><tr><th>Agent</th><th class="r">New patients</th><th class="r">Consults</th><th class="r">Other</th><th class="r">Cash</th><th class="r">Agent</th><th class="r">NGO</th><th class="r">Platform</th></tr></thead>
+      <tbody>${perf.map((p) => `<tr><td><div class="who">${avatar(p[0], '#4B49C9', 'sm')}<div><b>${p[0]}</b><span>${p[1]}</span></div></div></td><td class="r">${p[2]}</td><td class="r">${p[3]}</td><td class="r">${p[4]}</td><td class="r"><b>${p[5]}</b></td><td class="r">${p[6]}</td><td class="r">${p[7]}</td><td class="r">${p[8]}</td></tr>`).join('')}</tbody>
+    </table></div></div>
+    <div class="card s4">
+      <div class="card-h"><div><h3>Create agent ID</h3><p class="sub">One agent, one area</p></div><span class="chip brand">${icon('idcard', 12)} SSF-A-0122</span></div>
+      <div class="form">
+        <div class="field">Full name<div class="inp">Tanmoy Halder</div></div>
+        <div class="field">Mobile (login by OTP)<div class="inp">98••• ••214 <span class="chip good">${icon('check', 12)} Verified</span></div></div>
+        <div class="field">Assigned area<div class="inp">Andul · Ward 4 ${icon('chevr', 14)}</div></div>
+        <div class="field">Language<div class="inp">Bengali, Hindi ${icon('chevr', 14)}</div></div>
+        <div class="row between" style="font-size:12.5px;color:var(--ink-2);padding:4px 0"><span>Share location while on duty <span class="muted">(agent consents in app)</span></span><span class="toggle"></span></div>
+        <button class="btn">Create ID and send login</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="ng-earn">
+  <div class="sec-h"><h2>Earnings</h2><p>Your patients keep earning for you even when they book on their own.</p></div>
+  <div class="grid">
+    ${chartCard({ id: 'ng-daily', cls: 's7', title: 'Consults per day, by channel', sub: 'Last 14 days · Sundays are quieter', legend: lg('#257de0', 'Through agent') + lg('#f47230', 'Direct') })}
+    ${chartCard({ id: 'ng-svc', cls: 's5', title: 'NGO + agent earnings by service', sub: '₹ thousand, last 30 days · total ₹1.84L' })}
+  </div>
+</section>
+
+<section class="sec" id="ng-ledger">
+  <div class="sec-h"><h2>Ledger</h2><p>Every service, who delivered it, how it was paid and who earned what.</p></div>
+  <div class="card"><div class="tbl-wrap"><table class="tbl">
+    <thead><tr><th>Time</th><th>Patient</th><th>Service</th><th>Channel</th><th class="r">Amount</th><th>Paid by</th><th class="r">Agent share</th><th class="r">NGO share</th><th class="r">Platform and partners</th></tr></thead>
+    <tbody>${ledger.map((l) => `<tr><td class="num">${l[0]}</td><td><div class="who"><div><b>${l[1]}</b><span>${l[2]}</span></div></div></td><td>${l[3]}</td><td><span class="chip ${l[4] === 'Agent' ? 'accent' : 'info'}">${l[4]}${l[5] ? ' · ' + l[5] : ''}</span></td><td class="r"><b>${l[6]}</b></td><td>${l[7]}</td><td class="r">${l[8]}</td><td class="r">${l[9]}</td><td class="r">${l[10]}</td></tr>`).join('')}</tbody>
+  </table></div></div>
+</section>`;
+    },
+    mount(el) {
+      const pop = $('#pop', el), trail = $('#trail', el);
+      const select = (i) => {
+        const a = AG[i], s = ST[a.st];
+        $$('.pin', el).forEach((p) => p.classList.toggle('sel', +p.dataset.i === i));
+        $$('.ag', el).forEach((p) => p.classList.toggle('sel', +p.dataset.i === i));
+        trail.innerHTML = `<polyline points="${a.trail.map((p) => p.join(',')).join(' ')}" fill="none" stroke="${s.color}" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="1 8"/>` +
+          a.trail.slice(0, -1).map((p) => `<circle cx="${p[0]}" cy="${p[1]}" r="5" fill="#fff" stroke="${s.color}" stroke-width="2.5"/>`).join('');
+        pop.innerHTML = `<div class="row">${avatar(a.name, s.color)}<div class="grow"><h4>${a.name}</h4><span class="muted" style="font-size:11.5px">${a.id} · ${a.area}</span></div></div>
+          <div class="row wrap" style="margin-top:10px;gap:6px"><span class="chip" style="background:${s.color}1f;color:${s.color}"><span class="dot"></span> ${s.label}</span><span class="chip line">${icon('clock', 12)} ${a.ping}</span></div>
+          <div class="pop-grid"><div><b>${a.visits}/${a.target}</b><span>Homes</span></div><div><b>${a.consults}</b><span>Consults</span></div><div><b>${inr(a.cash)}</b><span>Cash</span></div><div><b>${a.batt}%</b><span>Battery</span></div></div>
+          <div class="muted" style="font-size:11.5px;margin-top:10px">On duty since ${a.since} · location shared with consent</div>`;
+      };
+      el.addEventListener('click', (e) => { const t = e.target.closest('[data-i]'); if (t && t.closest('.map-card')) select(+t.dataset.i); });
+      select(0);
+      const d = ['27 Nov', '28 Nov', '29 Nov', '30 Nov', '1 Dec', '2 Dec', '3 Dec', '4 Dec', '5 Dec', '6 Dec', '7 Dec', '8 Dec', '9 Dec', '10 Dec'];
+      Charts.stack($('#ng-daily', el), { title: 'Consults per day by channel', labels: d, series: [
+        { name: 'Through agent', color: '#257de0', values: [44, 47, 13, 49, 51, 46, 48, 50, 41, 14, 52, 49, 51, 47] },
+        { name: 'Direct', color: '#f47230', values: [9, 10, 6, 11, 12, 10, 11, 12, 9, 7, 13, 12, 12, 11] }] });
+      Charts.hbar($('#ng-svc', el), { fmt: (v) => '₹' + v.toFixed(1) + 'K', unit: 'Earnings', color: '#257de0', rows: [
+        { label: 'Consultations', value: 62.4 }, { label: 'Medicines', value: 54.8 }, { label: 'Lab tests', value: 31.2 },
+        { label: 'Memberships', value: 19.6 }, { label: 'Scans', value: 9.8 }, { label: 'Beauty and skin', value: 6.2 }] });
+    },
+  });
+})();
+
+/* Field Agent app — phone screens: home, register patient, connect to doctor, earnings */
+(function () {
+  window.phone = (body, { tabs, cap, capSub }) => `
+<div class="ph-wrap"><div class="phone"><div class="screen">
+  <div class="sbar"><span>9:41</span><span class="sb-r"><span class="sig"><i style="height:4px"></i><i style="height:6px"></i><i style="height:8px"></i><i style="height:10px"></i></span>${icon('wifi', 12)}<span class="bat"></span></span></div>
+  <div class="sbody">${body}</div>
+  ${tabs ? `<div class="tabbar">${tabs.map((t) => `<span class="${t[2] ? 'on' : ''}">${icon(t[0], 17)}${t[1]}</span>`).join('')}</div>` : ''}
+</div></div><div class="ph-cap"><b>${cap}</b><span>${capSub}</span></div></div>`;
+  window.ptile = (ic, label, tb, tc) => `<div class="p-tile"><i style="--tb:${tb || '#FDF0E1'};--tc:${tc || '#C96A0A'}">${icon(ic, 16)}</i>${label}</div>`;
+  const back = `<span class="back">${icon('chevl', 14)}</span>`;
+  const tabs = (on) => [['home', 'Home'], ['users', 'Patients'], ['grid', 'Services'], ['wallet', 'Earnings'], ['user', 'Profile']].map((t, i) => [t[0], t[1], i === on]);
+
+  const home = `
+<div class="p-head">${avatar('Rina Das', '#C96A0A')}<div><b>Namaste, Rina</b><small>Bally · Ward 12</small></div><span class="p-bell">${icon('bell', 15)}</span></div>
+<div class="p-hero" style="--h1:#6B3505;--h2:#C96A0A"><small>ON DUTY · LOCATION SHARED</small><b class="big">9 of 14 homes</b><div class="p-prog"><i style="width:64%"></i></div><small>Next: Mahato family · 180 m</small></div>
+<div class="p-cta"><span class="c-ic">${icon('video', 20)}</span><div class="grow"><b>Connect to doctor</b><span>Next free doctor · ~1 min</span></div>${icon('chevr', 16)}</div>
+<div class="p-grid">${ptile('userplus', 'Register')}${ptile('scan', 'Scan')}${ptile('pill', 'Medicines')}${ptile('flask', 'Lab test')}${ptile('leaf', 'Wellness')}${ptile('sparkles', 'Beauty')}</div>
+<div class="p-sec"><span>Today's route</span><span>5 left</span></div>
+<div class="p-card">
+  <div class="p-row"><span class="r-ic">${icon('home', 15)}</span><div><b>Mahato family</b><small>3 members · BP check due</small></div><span class="amt chip warn">Due</span></div>
+</div>`;
+
+  const register = `
+<div class="p-title">${back}New patient</div>
+<div class="p-field"><label>FULL NAME</label><div>Sunita Devi</div></div>
+<div class="p-two"><div class="p-field"><label>AGE</label><div>42</div></div><div class="p-field"><label>GENDER</label><div>Female</div></div></div>
+<div class="p-field"><label>MOBILE</label><div>98••• ••412 <span class="chip good" style="font-size:9.5px;padding:2px 7px">${icon('check', 10)} OTP verified</span></div></div>
+<div class="p-two"><div class="p-field"><label>LANGUAGE</label><div>Bengali</div></div><div class="p-field"><label>ABHA (OPTIONAL)</label><div>Link ${icon('chevr', 12)}</div></div></div>
+<div class="p-field"><label>ADDRESS</label><div>Ward 12, Bally <span class="muted" style="font-weight:500;font-size:10px">${icon('pin', 11)} GPS</span></div></div>
+<div class="p-check"><i>${icon('check', 11)}</i><span>Consent for teleconsultation and health records, read aloud in Bengali.</span></div>
+<div class="p-btn">${icon('idcard', 15)} Create patient ID</div>
+<div class="id-card"><span class="qr">${qr(44, 11)}</span><div><small>PATIENT ID · CREATED</small><b>HNI-SSF-004812</b><small>Seva Sankalp Foundation · Agent Rina Das</small></div></div>`;
+
+  const connect = `
+<div class="p-title">${back}Connect to doctor</div>
+<div class="p-card"><div class="p-row">${avatar('Sunita Devi', '#C2417A', 'sm')}<div><b>Sunita Devi · 42 F</b><small>HNI-SSF-004812 · Bengali</small></div></div></div>
+<div class="p-chips"><span class="p-chip on">Fever</span><span class="p-chip on">Cough</span><span class="p-chip">Body ache</span><span class="p-chip">+ Add</span></div>
+<div class="p-grid">
+  <div class="p-card" style="padding:8px;text-align:center"><small class="muted" style="font-size:9.5px">Temp</small><b style="display:block;font-size:13px">100.4°F</b></div>
+  <div class="p-card" style="padding:8px;text-align:center"><small class="muted" style="font-size:9.5px">BP</small><b style="display:block;font-size:13px">128/82</b></div>
+  <div class="p-card" style="padding:8px;text-align:center"><small class="muted" style="font-size:9.5px">SpO₂</small><b style="display:block;font-size:13px">97%</b></div>
+</div>
+<div class="p-card" style="text-align:center;padding-top:4px">
+  <div class="radar"><i></i><i></i><i></i><span class="core">${icon('steth', 22)}</span></div>
+  <b style="font-size:13px;display:block">Finding the next free doctor</b>
+  <small class="muted" style="font-size:10.5px">Bengali GP · position 2 · ~1 min</small>
+</div>
+<div class="p-card"><div class="p-row"><span class="r-ic">${icon('coins', 15)}</span><div><b>Collect ₹100 in cash</b><small>No online pay · your share ₹15</small></div></div></div>
+<div class="p-btn ghost">Cancel request</div>`;
+
+  const wk = [['M', 70], ['T', 82], ['W', 76], ['T', 57, 1], ['F', 5], ['S', 5], ['S', 5]];
+  const earn = `
+<div class="p-title">Earnings <span class="chip line" style="margin-left:auto;font-size:10px">${icon('cal', 11)} Today</span></div>
+<div class="p-hero" style="--h1:#6B3505;--h2:#C96A0A"><small>CASH COLLECTED TODAY</small><b class="big">₹740</b><small>6 services · 4 consults</small></div>
+<div class="p-two">
+  <div class="p-card" style="padding:10px"><small class="muted" style="font-size:10px">Your share</small><b style="display:block;font-size:17px">₹78</b></div>
+  <div class="p-card" style="padding:10px"><small class="muted" style="font-size:10px">Hand to NGO</small><b style="display:block;font-size:17px">₹662</b></div>
+</div>
+<div class="p-card"><div class="p-sec"><span>Your share this week</span><span>₹390</span></div>
+  <div class="wk">${wk.map((d) => `<div class="${d[2] ? 'now' : ''}"><i style="height:${d[1]}%"></i>${d[0]}</div>`).join('')}</div></div>
+<div class="p-card">
+  <div class="p-row"><span class="r-ic">${icon('video', 15)}</span><div><b>GP consult</b><small>Sunita Devi · cash</small></div><div class="amt"><b>₹100</b><small>share ₹15</small></div></div>
+  <div class="p-row"><span class="r-ic">${icon('pill', 15)}</span><div><b>Medicines</b><small>Ramesh Mahato · cash</small></div><div class="amt"><b>₹291</b><small>share ₹11</small></div></div>
+  <div class="p-row"><span class="r-ic">${icon('scanface', 15)}</span><div><b>Skin scan report</b><small>Anjali Kumari · cash</small></div><div class="amt"><b>₹49</b><small>share ₹7</small></div></div>
+</div>`;
+
+  App.register('agent', {
+    label: 'Field Agent app', sub: 'Android and iOS', icon: 'mobile', color: '#C96A0A',
+    render() {
+      return viewHead({
+        eyebrow: 'Field Agent app · Android and iOS', title: 'Doorstep care in four taps',
+        sub: 'Rina Das · agent SSF-A-0112 · Bally, Ward 12 · Seva Sankalp Foundation',
+        actions: `<span class="chip line">${icon('wifi', 13)} Works offline, syncs later</span><span class="chip line">${icon('lang', 13)} App in agent's language</span>`,
+      }) + `
+<div class="brief">
+  <span>${icon('userplus', 14)} Creates patient IDs</span><span>${icon('video', 14)} Connects to the next free doctor</span>
+  <span>${icon('coins', 14)} Cash only, no online payment</span><span>${icon('grid', 14)} Sells every other service too</span><span>${icon('wallet', 14)} Sees own share per service</span>
+</div>
+<div class="phones">
+  ${phone(home, { tabs: tabs(0), cap: '1 · Home', capSub: "Today's route, one big button to reach a doctor, and every other service." })}
+  ${phone(register, { cap: '2 · Register patient', capSub: 'A patient ID in under a minute, tied to this agent and NGO for good.' })}
+  ${phone(connect, { cap: '3 · Connect to doctor', capSub: 'Symptoms and vitals go ahead; the queue finds the next free doctor.' })}
+  ${phone(earn, { tabs: tabs(3), cap: '4 · Earnings', capSub: 'Cash collected, own share and what goes back to the NGO.' })}
+</div>
+<div class="strip3">
+  <div class="card"><span class="n">1</span><div><h3>Agent collects cash</h3><p>The patient pays the agent at the door. Nothing online, no smartphone needed on the patient's side.</p></div></div>
+  <div class="card"><span class="n">2</span><div><h3>App logs the split</h3><p>The moment the service is saved, the ledger records the agent's, NGO's and platform's share.</p></div></div>
+  <div class="card"><span class="n">3</span><div><h3>Wallet settles it</h3><p>The platform's share leaves the NGO wallet instantly. The agent hands the balance to the NGO.</p></div></div>
+</div>`;
+    },
+  });
+})();
+
+/* Doctor console — auto-assigned queue, video with live scribe, multilingual branded prescription */
+(function () {
+  const LANGS = ['English', 'Assamese', 'Bengali · বাংলা', 'Bodo', 'Dogri', 'Gujarati', 'Hindi · हिन्दी', 'Kannada', 'Kashmiri', 'Konkani', 'Maithili', 'Malayalam', 'Manipuri', 'Marathi', 'Nepali', 'Odia', 'Punjabi', 'Sanskrit', 'Santali', 'Sindhi', 'Tamil', 'Telugu', 'Urdu'];
+  const KEY = { English: 'en', 'Bengali · বাংলা': 'bn', 'Hindi · हिन्दी': 'hi' };
+  const L = {
+    en: { patient: 'Patient', age: 'Age / Sex', id: 'Patient ID', date: 'Date', complaints: 'Complaints', dx: 'Diagnosis', med: 'Medicine', dose: 'Dose', when: 'When', days: 'Duration', advice: 'Advice', follow: 'Follow-up',
+      c: 'Fever and cough for 2 days, sore throat, body ache', d: 'Viral upper respiratory infection', sex: '42 years / Female',
+      meds: [['Tab. Paracetamol 500 mg', '1 tablet', '3 times a day, after food', '3 days', 'Only while the fever lasts'], ['Tab. Cetirizine 10 mg', '1 tablet', 'Once at night', '5 days', 'May cause drowsiness'], ['ORS sachet', '1 sachet in 1 litre of water', 'Sip through the day', '2 days', '']],
+      adv: ['Drink plenty of water and fluids.', 'Take proper rest.', 'Inhale steam twice a day.', 'Contact us at once if the fever lasts beyond 3 days or breathing becomes difficult.'],
+      fu: 'After 5 days, or earlier if symptoms get worse', mode: 'Video consultation', signed: 'Digitally signed', verify: 'Scan to verify this prescription', allergy: 'Allergy: sulfa drugs', via: 'Facilitated by' },
+    hi: { patient: 'मरीज़', age: 'आयु / लिंग', id: 'मरीज़ आईडी', date: 'दिनांक', complaints: 'शिकायतें', dx: 'निदान', med: 'दवा', dose: 'मात्रा', when: 'कब लेनी है', days: 'अवधि', advice: 'सलाह', follow: 'अगली जाँच',
+      c: '2 दिन से बुखार और खाँसी, गले में दर्द, बदन दर्द', d: 'वायरल सर्दी-खाँसी (ऊपरी श्वसन संक्रमण)', sex: '42 वर्ष / महिला',
+      meds: [['Tab. Paracetamol 500 mg', '1 गोली', 'दिन में 3 बार, खाने के बाद', '3 दिन', 'केवल बुखार रहने तक'], ['Tab. Cetirizine 10 mg', '1 गोली', 'रात में एक बार', '5 दिन', 'नींद आ सकती है'], ['ORS sachet', '1 पैकेट, 1 लीटर पानी में', 'दिन भर थोड़ा-थोड़ा पिएँ', '2 दिन', '']],
+      adv: ['खूब पानी और तरल पदार्थ पिएँ।', 'पूरा आराम करें।', 'दिन में दो बार भाप लें।', 'बुखार 3 दिन से ज़्यादा रहे या साँस लेने में तकलीफ़ हो तो तुरंत संपर्क करें।'],
+      fu: '5 दिन बाद, या तकलीफ़ बढ़ने पर पहले', mode: 'वीडियो परामर्श', signed: 'डिजिटल हस्ताक्षरित', verify: 'पर्चे की जाँच के लिए स्कैन करें', allergy: 'एलर्जी: सल्फा दवाएँ', via: 'सहयोग' },
+    bn: { patient: 'রোগী', age: 'বয়স / লিঙ্গ', id: 'রোগী আইডি', date: 'তারিখ', complaints: 'সমস্যা', dx: 'রোগ নির্ণয়', med: 'ওষুধ', dose: 'মাত্রা', when: 'কখন খাবেন', days: 'কতদিন', advice: 'পরামর্শ', follow: 'পরবর্তী সাক্ষাৎ',
+      c: '২ দিন ধরে জ্বর ও কাশি, গলা ব্যথা, গায়ে ব্যথা', d: 'ভাইরাল সর্দি-কাশি (ঊর্ধ্ব শ্বাসনালীর সংক্রমণ)', sex: '৪২ বছর / মহিলা',
+      meds: [['Tab. Paracetamol 500 mg', '১টি ট্যাবলেট', 'দিনে ৩ বার, খাওয়ার পরে', '৩ দিন', 'শুধু জ্বর থাকলে'], ['Tab. Cetirizine 10 mg', '১টি ট্যাবলেট', 'রাতে একবার', '৫ দিন', 'ঘুম ঘুম ভাব হতে পারে'], ['ORS sachet', '১ প্যাকেট, ১ লিটার জলে', 'সারাদিন অল্প অল্প করে খান', '২ দিন', '']],
+      adv: ['প্রচুর জল ও তরল খাবার খান।', 'পর্যাপ্ত বিশ্রাম নিন।', 'দিনে দুবার গরম জলের ভাপ নিন।', '৩ দিনের বেশি জ্বর থাকলে বা শ্বাসকষ্ট হলে সঙ্গে সঙ্গে যোগাযোগ করুন।'],
+      fu: '৫ দিন পরে, বা সমস্যা বাড়লে আগে', mode: 'ভিডিও পরামর্শ', signed: 'ডিজিটাল স্বাক্ষরিত', verify: 'প্রেসক্রিপশন যাচাই করতে স্ক্যান করুন', allergy: 'অ্যালার্জি: সালফা জাতীয় ওষুধ', via: 'সহযোগিতায়' },
+  };
+  const sheet = (t) => `
+<div class="rx"><div class="rx-in">
+  <div class="rx-head">
+    <div class="rx-org">${logo(46, true)}<div><b>Hospital Networks India</b><span>HNI Total Wellness · Tele-Clinic</span><span>Registered office address · helpline number</span></div></div>
+    <div class="rx-doc"><b>Dr. Ananya Sen</b><span>MBBS, MD (General Medicine) · Consultant Physician</span><span>Reg. No. WBMC 71234 · West Bengal Medical Council</span></div>
+  </div>
+  <div class="rx-pt">
+    <div><span>${t.patient}</span><b>Sunita Devi</b></div><div><span>${t.age}</span><b>${t.sex}</b></div>
+    <div><span>${t.id}</span><b>HNI-SSF-004812</b></div><div><span>${t.date}</span><b>10 Dec 2026 · 10:42</b></div>
+  </div>
+  <div class="rx-sec"><h5>${t.complaints}</h5>${t.c}</div>
+  <div class="rx-sec"><h5>${t.dx}</h5>${t.d} · <b style="color:#b3261e">${t.allergy}</b></div>
+  <div class="rx-sym">℞</div>
+  <table class="rx-tbl"><thead><tr><th>#</th><th>${t.med}</th><th class="hide-s">${t.dose}</th><th>${t.when}</th><th>${t.days}</th></tr></thead>
+    <tbody>${t.meds.map((m, i) => `<tr><td>${i + 1}</td><td><b>${m[0]}</b>${m[4] ? `<small>${m[4]}</small>` : ''}</td><td class="hide-s">${m[1]}</td><td>${m[2]}</td><td>${m[3]}</td></tr>`).join('')}</tbody></table>
+  <div class="rx-sec"><h5>${t.advice}</h5><ul class="rx-adv">${t.adv.map((a) => `<li>${a}</li>`).join('')}</ul></div>
+  <div class="rx-sec"><h5>${t.follow}</h5>${t.fu}</div>
+  <div class="rx-foot">${qr(62, 23)}
+    <div class="ver"><b>${t.verify}</b><br>Rx ID HNI-RX-2026-1210-08213 · ${t.mode}<br>${t.via}: Seva Sankalp Foundation · Rina Das</div>
+    <div class="rx-sign"><i>Ananya Sen</i>Dr. Ananya Sen<br>${t.signed} · 10 Dec 2026, 10:49</div>
+  </div>
+</div>
+<div class="rx-bar"><span>Issued by teleconsultation under the Telemedicine Practice Guidelines.</span><span>Powered by InstaPraxis</span></div></div>`;
+
+  const queue = [
+    ['Sunita Devi', 'Fever, cough · Bengali', '0:18', 'Agent', '#C2417A', 1],
+    ['Md. Salim', 'Stomach pain · Hindi', '1:05', 'Direct', '#1670C9'],
+    ['Lakshmi Bera', 'BP review · Bengali', '0:52', 'Agent', '#0B6B58'],
+    ['Gita Kumari', 'Skin rash · Maithili', '0:31', 'Agent', '#C96A0A'],
+  ];
+
+  App.register('doctor', {
+    label: 'Doctor console', sub: 'Queue, video, prescription', icon: 'steth', color: '#1670C9',
+    render() {
+      return viewHead({
+        eyebrow: 'Doctor console · HNI call centre', title: 'The next patient finds you',
+        sub: 'Dr. Ananya Sen · General Medicine · speaks Bengali, Hindi and English',
+        actions: `<span class="status-pill"><span class="dot live"></span> Online · accepting patients</span><span class="select">${icon('clock', 14)} Shift 09:00–15:00</span>`,
+      }) + `
+<div class="doc-grid">
+  <div class="stack">
+    <div class="card">
+      <div class="card-h"><div><h3>Today</h3><p class="sub">Since 09:00</p></div><span class="chip line">${icon('lang', 12)} BN · HI · EN</span></div>
+      <div class="mini3"><div><b>23</b><span>Consults</span></div><div><b>6m 10s</b><span>Average</span></div><div><b>₹1,020</b><span>Earned</span></div></div>
+    </div>
+    <div class="card">
+      <div class="card-h"><div><h3>Waiting now</h3><p class="sub">7 patients · shared by 46 doctors</p></div></div>
+      ${queue.map((q) => `<div class="q ${q[5] ? 'mine' : ''}">${avatar(q[0], q[4], 'sm')}<div class="grow" style="min-width:0"><b>${q[0]}</b><small>${q[5] ? 'Assigned to you · ' : ''}${q[1]}</small></div><div class="w">${q[2]}<br><span class="chip ${q[3] === 'Agent' ? 'accent' : 'info'}" style="font-size:10px;padding:2px 7px">${q[3]}</span></div></div>`).join('')}
+      <p class="note" style="margin-top:10px">${icon('users', 14)} Each patient goes to the next free doctor who speaks their language.</p>
+    </div>
+  </div>
+
+  <div class="stage" id="stage">
+    <div class="incoming">
+      <span class="v-chip" style="display:inline-flex;align-items:center;gap:7px;padding:6px 12px;border-radius:99px;background:rgba(255,255,255,.1);font-size:12px;font-weight:700;letter-spacing:.04em">${icon('bell', 13)} NEXT PATIENT · ASSIGNED TO YOU</span>
+      <div class="ring"><svg width="132" height="132"><circle cx="66" cy="66" r="60" stroke="rgba(255,255,255,.14)" stroke-width="6" fill="none"/><circle class="bar" cx="66" cy="66" r="60" stroke="#22C55E" stroke-width="6" fill="none" stroke-linecap="round"/></svg><div class="inside"><span class="av">SD</span></div></div>
+      <h2>Sunita Devi, 42 F</h2>
+      <div class="who">Fever for 2 days with cough</div>
+      <div class="chips"><span>Speaks Bengali</span><span>Temp 100.4°F</span><span>BP 128/82</span><span>SpO₂ 97%</span><span>Allergy: sulfa drugs</span><span>With agent Rina Das · Seva Sankalp Foundation</span></div>
+      <div class="acts"><button class="btn accept" id="accept">${icon('video', 18)} Accept and start video</button><button class="btn pass" id="pass">Pass</button></div>
+      <div class="auto">Moves to the next doctor in <b id="cd">0:30</b></div>
+    </div>
+    <div class="consult">
+      <div class="video">
+        <div class="v-top"><span class="v-chip rec"><span class="dot live"></span> REC · <span id="timer" class="num" style="color:#fff">00:00</span></span><span class="v-chip">${icon('mic', 13)} Scribe on · Bengali → English</span></div>
+        <div class="big-av">SD</div>
+        <div class="v-name">Sunita Devi · with agent Rina Das, Bally</div>
+        <div class="pip">You</div>
+      </div>
+      <div class="v-ctrl"><button aria-label="Mute">${icon('mic', 18)}</button><button aria-label="Camera">${icon('video', 18)}</button><button aria-label="Chat">${icon('msg', 18)}</button><button class="end" id="end" aria-label="End call">${icon('phone', 18)}</button></div>
+      <div class="scribe">
+        <div class="scribe-h"><h3>Live scribe</h3><span class="chip info">${icon('lang', 12)} 22 languages · Bengali detected</span></div>
+        <div class="sline"><span class="sp">Patient</span><div><div class="or">দুদিন ধরে জ্বর আর কাশি হচ্ছে, রাতে বেশি হয়।</div><div class="tr">Fever and cough for two days, worse at night.</div></div></div>
+        <div class="sline"><span class="sp">Doctor</span><div><div class="or">শ্বাসকষ্ট বা বুকে ব্যথা আছে?</div><div class="tr">Any breathlessness or chest pain?</div></div></div>
+        <div class="sline"><span class="sp">Patient</span><div><div class="or caret">না, শুধু গলা ব্যথা আর শরীর ম্যাজম্যাজ করছে</div><div class="tr">No, only a sore throat and body ache…</div></div></div>
+        <div class="soap">
+          <div><b>Complaint</b>Fever and cough for 2 days, sore throat, body ache</div>
+          <div><b>History</b>No breathlessness. Anaemia on treatment. Sulfa allergy.</div>
+          <div><b>Assessment</b>Likely viral upper respiratory infection</div>
+          <div><b>Plan</b>Paracetamol, cetirizine, fluids. Review in 5 days.</div>
+        </div>
+        <p class="note" style="margin-top:10px">${icon('sparkles', 14)} AI draft. The doctor reviews and edits before signing.</p>
+        <div class="row wrap" style="margin-top:10px;gap:6px"><span class="chip brand">${icon('db', 12)} Recording saved to Backblaze</span><span class="chip dark">${icon('lock', 12)} Name-masked copy queued for training</span><span class="chip line">${icon('check', 12)} Patient consent on file</span></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card hist">
+    <div class="row">${avatar('Sunita Devi', '#C2417A', 'lg')}<div><h3>Sunita Devi</h3><p class="sub">HNI-SSF-004812 · patient since Aug 2026</p></div></div>
+    <div class="flags"><span class="chip crit">${icon('x', 12)} Allergy: sulfa drugs</span><span class="chip warn">${icon('activity', 12)} Anaemia</span><span class="chip line">Iron + folic acid</span></div>
+    <div class="kpi-l" style="margin-bottom:10px">History · every module, one record</div>
+    <div class="tl" style="font-size:13px">
+      <div class="tl-i" style="--tc:#1670C9"><time>12 NOV 2026</time><b>Video consult · Dr. Farah Khan</b><span>Anaemia follow-up, iron continued</span></div>
+      <div class="tl-i" style="--tc:#C2417A"><time>28 OCT 2026</time><b>Skin scan · SkinIQ</b><span>Score 72, mild pigmentation</span></div>
+      <div class="tl-i" style="--tc:#0B6B58"><time>02 OCT 2026</time><b>Lab report, scanned by agent</b><span>Haemoglobin 10.2 g/dL</span></div>
+      <div class="tl-i" style="--tc:#C96A0A"><time>14 SEP 2026</time><b>Old prescription digitised</b><span>History scan, 3 pages</span></div>
+    </div>
+    <button class="btn ghost sm" style="width:100%;margin-top:14px">${icon('file', 14)} Open full record</button>
+  </div>
+</div>
+
+<section class="sec">
+  <div class="sec-h"><h2>Prescription</h2><p>Drafted from the scribe, printed in the language the doctor chooses, branded for HNI.</p></div>
+  <div class="rx-grid">
+    <div class="card">
+      <div class="card-h"><div><h3>Prescription builder</h3><p class="sub">Filled from the consult. Edit anything before signing.</p></div><span class="chip info">${icon('sparkles', 12)} From scribe</span></div>
+      <div class="field" style="margin-bottom:10px">Diagnosis<div class="inp">Viral upper respiratory infection</div></div>
+      <div class="stack" style="gap:8px">
+        ${[['Tab. Paracetamol 500 mg', '1 tablet', ['1-1-1', 'After food', '3 days']], ['Tab. Cetirizine 10 mg', '1 tablet', ['0-0-1', 'At night', '5 days']], ['ORS sachet', 'In 1 litre of water', ['Through the day', '2 days']]]
+          .map((m) => `<div class="med"><div><b>${m[0]}</b> <span>· ${m[1]}</span></div>${icon('x', 14, 'muted')}<div class="pills">${m[2].map((p) => `<span class="chip line">${p}</span>`).join('')}</div></div>`).join('')}
+        <button class="btn ghost sm">${icon('plus', 14)} Add medicine</button>
+      </div>
+      <div class="field" style="margin:12px 0 10px">Follow-up<div class="inp">After 5 days ${icon('cal', 14)}</div></div>
+      <div class="field">Print prescription in
+        <select class="select" id="rx-lang" aria-label="Prescription language">${LANGS.map((l) => `<option${l.startsWith('Bengali') ? ' selected' : ''}>${l}</option>`).join('')}</select></div>
+      <p class="note" id="rx-note" style="margin-top:8px"></p>
+      <div class="row wrap" style="margin-top:14px"><button class="btn grow">${icon('check', 15)} Sign and send</button><button class="btn ghost">${icon('printer', 15)} Print</button></div>
+      <div class="row wrap" style="margin-top:10px;gap:6px"><span class="muted" style="font-size:12px">Goes to</span><span class="chip brand">Patient app</span><span class="chip brand">WhatsApp</span><span class="chip brand">Agent's phone</span></div>
+    </div>
+    <div id="rx-sheet"></div>
+  </div>
+</section>`;
+    },
+    mount(el) {
+      const stage = $('#stage', el), cd = $('#cd', el), bar = $('.ring .bar', el), timer = $('#timer', el);
+      let left = 30, secs = 0;
+      const pad = (n) => String(n).padStart(2, '0');
+      const restart = () => { left = 30; cd.textContent = '0:30'; bar.style.animation = 'none'; bar.getBoundingClientRect(); bar.style.animation = ''; };
+      const iv = setInterval(() => {
+        if (stage.classList.contains('live-on')) { secs++; timer.textContent = pad(Math.floor(secs / 60)) + ':' + pad(secs % 60); return; }
+        left--; if (left < 0) return restart(); cd.textContent = '0:' + pad(left);
+      }, 1000);
+      App.onLeave(() => clearInterval(iv));
+      $('#accept', el).addEventListener('click', () => { secs = 0; timer.textContent = '00:00'; stage.classList.add('live-on'); });
+      $('#end', el).addEventListener('click', () => { stage.classList.remove('live-on'); restart(); });
+      $('#pass', el).addEventListener('click', restart);
+      const sel = $('#rx-lang', el), note = $('#rx-note', el), out = $('#rx-sheet', el);
+      const draw = () => { const k = KEY[sel.value];
+        out.innerHTML = sheet(L[k || 'en']);
+        note.innerHTML = k ? `${icon('lang', 14)} Medicine names stay in English; instructions and advice print in ${sel.value.split(' · ')[0]}.`
+          : `${icon('eye', 14)} This prototype carries sample text for English, Hindi and Bengali. ${sel.value} prints in the same layout.`; };
+      sel.addEventListener('change', draw); draw();
+    },
+  });
+})();
+
+/* Patient app — home, book and pay by UPI, Scan Hub, records */
+(function () {
+  const back = `<span class="back">${icon('chevl', 14)}</span>`;
+  const tabs = (on) => [['home', 'Home'], ['heart', 'Care'], ['scanface', 'Scan'], ['file', 'Records'], ['user', 'Profile']].map((t, i) => [t[0], t[1], i === on]);
+  const pt = (ic, label) => ptile(ic, label, '#FBE9F1', '#C2417A');
+  const mbar = (l, v, tag) => `<div class="mbar"><span>${l}</span><div class="tr"><i style="width:${v}%"></i></div><b>${tag}</b></div>`;
+
+  const home = `
+<div class="p-head">${avatar('Sunita Devi', '#C2417A')}<div><b>নমস্কার, Sunita</b><small>Family of 4 · Bally</small></div><span class="p-bell">${icon('bell', 15)}</span></div>
+<div class="p-hero" style="--h1:#6E1A40;--h2:#C2417A"><small>HEALTH ID</small><b class="big" style="font-size:17px;letter-spacing:.05em;margin:2px 0 4px">HNI-SSF-004812</b><small>Seva Sankalp Foundation · Agent Rina</small></div>
+<div class="p-cta"><span class="c-ic">${icon('video', 20)}</span><div class="grow"><b>Consult a doctor</b><span>~2 min wait · from ₹150</span></div>${icon('chevr', 16)}</div>
+<div class="p-grid four">${pt('steth', 'Doctor')}${pt('pill', 'Medicine')}${pt('flask', 'Labs')}${pt('scanface', 'Scans')}${pt('dumbbell', 'Fitness')}${pt('leaf', 'Wellness')}${pt('sparkles', 'Beauty')}${pt('file', 'Records')}</div>
+<div class="p-card">
+  <div class="p-row"><span class="r-ic">${icon('file', 15)}</span><div><b>New prescription</b><small>Dr. Ananya Sen · Bengali</small></div><span class="amt chip brand">New</span></div>
+  <div class="p-row"><span class="r-ic">${icon('cal', 15)}</span><div><b>Follow-up · 15 Dec</b><small>Tue, 10:30 am · video</small></div></div>
+</div>`;
+
+  const book = `
+<div class="p-title">${back}Consult a doctor</div>
+<div class="p-card" style="border-color:var(--role);box-shadow:0 0 0 3px #F8DCE8"><div class="p-row"><span class="r-ic" style="background:#FBE9F1;color:#C2417A">${icon('zap', 15)}</span><div><b>Next available doctor</b><small>~2 min · speaks Bengali</small></div><span class="amt" style="color:var(--role)">${icon('check', 16)}</span></div></div>
+<div class="p-card"><div class="p-row"><span class="r-ic">${icon('cal', 15)}</span><div><b>Choose a time</b><small>Today, 4:30 pm onwards</small></div></div></div>
+<div class="p-chips"><span class="p-chip on">General</span><span class="p-chip">Skin</span><span class="p-chip">Women</span></div>
+<div class="p-card">
+  <div class="p-row"><div><b>GP video consultation</b><small>Prescription in your language</small></div><div class="amt"><b style="font-size:14px">₹150</b></div></div>
+  <div class="p-row"><div><small>Booked under</small><b>Seva Sankalp</b></div><span class="amt chip info">Direct</span></div>
+</div>
+<div class="p-sec"><span>Pay with UPI</span></div>
+<div class="p-grid">${pt('mobile', 'UPI app')}${pt('idcard', 'UPI ID')}${pt('scan', 'Scan QR')}</div>
+<div class="p-btn">Pay ₹150 and join the queue</div>
+<small class="muted" style="text-align:center;font-size:10.5px">Family Care Plan members pay ₹0</small>`;
+
+  const scan = `
+<div class="p-title">${back}Scan Hub</div>
+<div class="p-chips"><span class="p-chip on">Skin</span><span class="p-chip">Hair</span><span class="p-chip">Vitals</span><span class="p-chip">Reports</span></div>
+<div class="scan-face"><svg width="110" height="102" viewBox="0 0 150 140" fill="none" aria-hidden="true">
+  <path d="M41 66C38 26 60 12 75 12s37 14 34 54c-5-20-19-30-34-30S46 46 41 66Z" fill="#4A2A1E"/>
+  <ellipse cx="75" cy="72" rx="33" ry="42" fill="#F6D2BF"/>
+  <path d="M41 62c4-18 18-28 34-28s30 10 34 28c-8-12-20-18-34-18s-26 6-34 18Z" fill="#4A2A1E"/>
+  <g stroke="#9A5236" stroke-width="2" stroke-linecap="round"><path d="M59 70h9M82 70h9"/><path d="M75 74v13l-5 3"/><path d="M65 100c6 5 14 5 20 0"/></g>
+  <g stroke="#fff" stroke-width="3" stroke-linecap="round"><path d="M22 34V20h14"/><path d="M128 34V20h-14"/><path d="M22 106v14h14"/><path d="M128 106v14h-14"/></g>
+</svg></div>
+<div class="p-card">
+  <div class="score"><svg width="52" height="52" viewBox="0 0 52 52"><circle cx="26" cy="26" r="22" fill="none" stroke="#F6D9E6" stroke-width="6"/><circle cx="26" cy="26" r="22" fill="none" stroke="#C2417A" stroke-width="6" stroke-linecap="round" stroke-dasharray="99.5 138.2" transform="rotate(-90 26 26)"/><text x="26" y="31" text-anchor="middle" font-size="15" font-weight="800" fill="#0C1A17" font-family="inherit">72</text></svg>
+    <div><b style="font-size:13px;display:block">Skin score: Good</b><small class="muted" style="font-size:10.5px">SkinIQ · screening only</small></div></div>
+  <div style="margin-top:8px">${mbar('Hydration', 64, 'Fair')}${mbar('Pigmentation', 41, 'Mild')}${mbar('Acne', 22, 'Low')}${mbar('Dark circles', 55, 'Some')}</div>
+</div>
+<div class="p-btn">Talk to a skin doctor · ₹299</div>
+<div class="p-card" style="border-style:dashed"><div class="p-row"><span class="r-ic" style="background:#FBE9F1;color:#C2417A">${icon('sparkles', 15)}</span><div><b>Skin products</b><small>Matched to this scan</small></div><span class="amt chip line" style="font-size:9.5px">Soon</span></div></div>`;
+
+  const records = `
+<div class="p-title">Health records</div>
+<div class="p-chips"><span class="p-chip on">Sunita</span><span class="p-chip">Raju</span><span class="p-chip">Kamala</span><span class="p-chip">+ Add</span></div>
+<div class="p-card"><div class="tl">
+  <div class="tl-i" style="--tc:#1670C9"><time>10 DEC</time><b>Prescription · Dr. Ananya Sen</b><span>Viral fever · in Bengali</span></div>
+  <div class="tl-i" style="--tc:#1670C9"><time>12 NOV</time><b>Video consult · Dr. Farah Khan</b><span>Anaemia follow-up</span></div>
+  <div class="tl-i" style="--tc:#C2417A"><time>28 OCT</time><b>Skin scan</b><span>Score 72 · care plan saved</span></div>
+  <div class="tl-i" style="--tc:#0B6B58"><time>02 OCT</time><b>Lab report</b><span>Hb 10.2 g/dL · explained in Bengali</span></div>
+</div></div>
+<div class="p-hero" style="--h1:#33246E;--h2:#6D4FD8"><small>FAMILY CARE PLAN</small><b class="big" style="font-size:18px;margin:2px 0">₹199 a month</b><small>Unlimited GP consults for 4</small>
+  <div class="p-btn" style="background:#fff;color:#33246E;margin-top:10px;padding:9px;position:relative;z-index:1">Join now</div></div>`;
+
+  const row = (a, b, c) => `<tr><td><b>${a}</b></td><td>${b}</td><td>${c}</td></tr>`;
+
+  App.register('patient', {
+    label: 'Patient app', sub: 'Android, iOS and web', icon: 'heart', color: '#C2417A',
+    render() {
+      return viewHead({
+        eyebrow: 'Patient app · Android, iOS and web', title: 'Care that continues after the visit',
+        sub: 'Sunita Devi · Health ID HNI-SSF-004812 · registered by agent Rina Das, Seva Sankalp Foundation',
+        actions: `<span class="chip line">${icon('lang', 13)} App in her language</span><span class="chip line">${icon('users', 13)} One login, whole family</span>`,
+      }) + `
+<div class="brief">
+  <span>${icon('idcard', 14)} ID already created by the agent</span><span>${icon('rupee', 14)} Direct bookings paid by UPI</span>
+  <span>${icon('pin', 14)} Still credited to her NGO, tagged Direct</span><span>${icon('scanface', 14)} Every scan in one hub</span><span>${icon('history', 14)} All records in one place</span>
+</div>
+<div class="phones">
+  ${phone(home, { tabs: tabs(0), cap: '1 · Home', capSub: 'Health ID, one button to a doctor, and every service of the platform.' })}
+  ${phone(book, { cap: '2 · Book and pay', capSub: 'Next available doctor or a time slot, paid by UPI, credited to her NGO.' })}
+  ${phone(scan, { tabs: tabs(2), cap: '3 · Scan Hub', capSub: 'All scans in one place. Results lead to a doctor, and later to products.' })}
+  ${phone(records, { tabs: tabs(3), cap: '4 · Records', capSub: 'One history for the whole family, and the plan that brings them back.' })}
+</div>
+<div class="cmp">
+  <div class="card"><div class="card-h"><div><h3>Through agent or direct: what changes</h3><p class="sub">Same doctors, same record, same NGO</p></div></div>
+    <div style="overflow-x:auto"><table class="tbl compact"><thead><tr><th></th><th>Through agent</th><th>Direct</th></tr></thead><tbody>
+      ${row('Who starts it', 'Agent, at the doorstep', 'Patient, on own phone')}${row('Payment', 'Cash to the agent', 'UPI in the app')}
+      ${row('NGO credit', 'Yes', 'Yes, tagged Direct')}${row('Agent share', 'Yes', 'No')}${row('Prescription reaches', "Agent's phone, WhatsApp, app", 'App and WhatsApp')}
+    </tbody></table></div></div>
+  <div class="card"><div class="card-h"><div><h3>What brings families back every month</h3><p class="sub">The recurring side of the revenue model</p></div></div>
+    <div class="stack" style="gap:10px;font-size:13.5px;color:var(--ink-2)">
+      <div class="row">${icon('star', 16)}<span><b style="color:var(--ink)">Family Care Plan</b> · ₹199 a month, renews automatically</span></div>
+      <div class="row">${icon('pill', 16)}<span><b style="color:var(--ink)">Medicine refills</b> · reminder, one tap, agent delivers</span></div>
+      <div class="row">${icon('activity', 16)}<span><b style="color:var(--ink)">Chronic-care programmes</b> · diabetes, BP, mother and child</span></div>
+      <div class="row">${icon('scanface', 16)}<span><b style="color:var(--ink)">Monthly scans</b> · track skin, hair and vitals over time</span></div>
+      <div class="row">${icon('dumbbell', 16)}<span><b style="color:var(--ink)">InstaFit and InstaWell plans</b> · low-priced habits that stick</span></div>
+    </div></div>
+</div>`;
+    },
+  });
+})();
+
+App.start();
+</script>
+</body>
+</html>
