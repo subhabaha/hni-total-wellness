@@ -988,15 +988,6 @@ mark.msk{background:#0C1A17;color:#fff;border-radius:5px;padding:1px 6px;font-si
     ['patient', 'heart', '#C2417A', 'Patient app', 'Direct booking, records, scans'],
   ];
 
-  const mods = [
-    ['steth', '#0B6B58', 'InstaPraxis', 'Clinical core', 'Video consultations, AI scribe in 22 Indian languages, full patient history and branded prescriptions.'],
-    ['pill', '#1670C9', 'InstaPraxis Pharmacy', 'Call-centre doctors and medicines', 'The doctor queue, e-prescriptions, medicine orders, doorstep delivery and monthly refills.'],
-    ['route', '#4B49C9', 'InstaFields', 'Field operations', 'Agent IDs, one agent to one area, live location on the map, visit logs and routes.'],
-    ['scanface', '#C2417A', 'HNI SkinIQ', 'Skin, hair and beauty', 'AI skin and hair scans, derma consults, care regimens and product matches after a scan.'],
-    ['dumbbell', '#C96A0A', 'InstaFit', 'Fitness', 'Personal plans, activity and vitals tracking, coach check-ins and progress reports.'],
-    ['leaf', '#2F8F5B', 'InstaWell', 'Everyday wellness', 'Chronic-care, nutrition and mind programmes that keep families engaged month after month.'],
-  ];
-
   const svc = [
     ['steth', 'Doctor consultations', 'Per use', 'info', [
       ['GP video consult, through agent', '₹100 cash'], ['GP video consult, direct', '₹150 UPI'],
@@ -1009,7 +1000,7 @@ mark.msk{background:#0C1A17;color:#fff;border-radius:5px;padding:1px 6px;font-si
       ['Lab tests, home sample collection', '20–30% margin'], ['Health check packages', '₹399–999']]],
     ['star', 'Memberships and programmes', 'Subscription', 'brand', [
       ['Family Care Plan: unlimited GP consults, 4 members', '₹199 / month'], ['Chronic care: diabetes, BP, mother and child', '₹299–499 / month'],
-      ['InstaFit plan', '₹99 / month'], ['InstaWell mind and nutrition', '₹149 / month']]],
+      ['Fitness plan', '₹99 / month'], ['Mind and nutrition programme', '₹149 / month']]],
     ['sparkles', 'Beauty and products', 'Per use + margin', 'accent', [
       ['Skin or cosmetic doctor consult', '₹299'], ['Personal skin-care regimen', '₹99'],
       ['Products matched to scan results', 'Retail margin'], ['Beauty services booked through agent', 'Commission']]],
@@ -1027,8 +1018,8 @@ mark.msk{background:#0C1A17;color:#fff;border-radius:5px;padding:1px 6px;font-si
       ['Identity and hierarchy', 'HNI → NGO → agent → patient'], ['Patient record', 'One history for all modules'], ['Consult queue and dispatch', 'Next-available doctor'],
       ['Payments and share ledger', 'UPI, cash, wallet, splits'], ['Catalogue and orders', 'Services, prices, products'], ['Scan Hub', 'All scans, one result format'],
       ['Notifications', 'WhatsApp, SMS, push'], ['Reports', 'Dashboards per role']]],
-    ['Existing apps', 'Kept, plugged in as modules', '', [
-      ['InstaPraxis', 'Consult, scribe, Rx'], ['InstaPraxis Pharmacy', 'Queue, medicines'], ['InstaFields', 'Location, visits'], ['HNI SkinIQ', 'Skin and hair'], ['InstaFit', 'Fitness'], ['InstaWell', 'Programmes']]],
+    ['Existing services', 'Kept, plugged in as modules', '', [
+      ['Consultations', 'Video, scribe, Rx'], ['Doctor queue and medicines', 'Dispatch, orders'], ['Field operations', 'Location, visits'], ['Skin and hair scans', 'Screening, regimens'], ['Fitness', 'Plans, tracking'], ['Wellness programmes', 'Chronic care, nutrition, mind']]],
     ['AI services', 'Runs on dedicated GPU', '', [
       ['22-language scribe', 'Speech → clinical note'], ['Scan models', 'Skin, hair, vitals'], ['Document reader', 'Old papers → history'], ['Prescription translation', 'Print in any language'], ['Name masking', 'De-identifies audio for training'], ['GPU job queue', 'Smooths peak load']]],
     ['Data', 'Private by design', '', [
@@ -1046,9 +1037,9 @@ mark.msk{background:#0C1A17;color:#fff;border-radius:5px;padding:1px 6px;font-si
     <div>
       <span class="eyebrow"><i style="background:var(--mint)"></i>Platform design · concept</span>
       <h1>Total wellness, delivered to <em>every doorstep</em>.</h1>
-      <p>One platform that unites InstaPraxis, InstaPraxis Pharmacy, InstaFit, HNI SkinIQ, InstaWell and InstaFields. Run by Hospital Networks India, carried into homes by NGO field agents, powered by InstaDataHelp AI Services.</p>
+      <p>One platform for doctor consultations, medicines, skin and hair scans, fitness and everyday wellness. Run by Hospital Networks India, carried into homes by NGO field agents, powered by InstaDataHelp AI Services.</p>
       <div class="hero-chips">
-        <span>${icon('layers', 14)} 6 apps, one login</span><span>${icon('grid', 14)} 5 role dashboards</span>
+        <span>${icon('layers', 14)} Every service, one login</span><span>${icon('grid', 14)} 5 role dashboards</span>
         <span>${icon('lang', 14)} 22-language AI scribe</span><span>${icon('mobile', 14)} Web · Android · iOS</span>
       </div>
       <div class="row wrap">
@@ -1063,13 +1054,10 @@ mark.msk{background:#0C1A17;color:#fff;border-radius:5px;padding:1px 6px;font-si
 </section>
 
 <section class="bp-sec">
-  <div class="bp-h"><span class="kicker">01 · One platform</span><h2>Six apps become modules of one product</h2>
-    <p>Nothing is rewritten. Each app keeps doing what it does best and joins through a shared core, so a patient, an agent or a doctor signs in once and sees everything.</p></div>
-  <div class="mods">
-    ${mods.map((m) => `<div class="card mod"><div class="mod-ic" style="background:${m[1]}">${icon(m[0], 20)}</div><h3>${m[2]}</h3><div class="role-line">${m[3]}</div><p>${m[4]}</p></div>`).join('')}
-  </div>
+  <div class="bp-h"><span class="kicker">01 · One platform</span><h2>Every service runs on one shared core</h2>
+    <p>A patient, an agent or a doctor signs in once and sees everything.</p></div>
   <div class="core-band">
-    <div><h3>New shared core</h3><p>Built once, used by every module. This is the only genuinely new engineering.</p></div>
+    <div><h3>New shared core</h3><p>Built once, used by every service.</p></div>
     <div class="core-items">
       <div>${icon('idcard', 18)}One login and hierarchy</div><div>${icon('history', 18)}One patient record</div>
       <div>${icon('wallet', 18)}One wallet and share ledger</div><div>${icon('scan', 18)}One Scan Hub</div><div>${icon('chart', 18)}One set of dashboards</div>
@@ -1175,13 +1163,13 @@ mark.msk{background:#0C1A17;color:#fff;border-radius:5px;padding:1px 6px;font-si
 
 <section class="bp-sec">
   <div class="bp-h"><span class="kicker">07 · Architecture</span><h2>Built on existing infrastructure</h2>
-    <p>The platform runs on the infrastructure the existing apps already use and adds one shared core in the middle. Server and GPU capacity are added as volume grows.</p></div>
+    <p>The platform runs on the infrastructure the existing services already use and adds one shared core in the middle. Server and GPU capacity are added as volume grows.</p></div>
   <div class="arch">
     ${layers.map((l) => `<div class="layer ${l[2]}"><div class="layer-l"><b>${l[0]}</b><span>${l[1]}</span></div><div class="layer-b">${l[3].map((b) => `<span>${b[0]}<small>${b[1]}</small></span>`).join('')}</div></div>`).join('')}
     <div class="arch-ext">Connects to <span>UPI payment gateway</span><span>WhatsApp and SMS</span><span>Pharmacy and lab partners</span><span>ABDM / ABHA (optional)</span></div>
   </div>
   <div class="principles">
-    <div class="card"><span class="p-ic">${icon('layers', 16)}</span><h3>Integrate, do not rewrite</h3><p>Each app keeps its code and joins through single sign-on and shared APIs.</p></div>
+    <div class="card"><span class="p-ic">${icon('layers', 16)}</span><h3>Integrate, do not rewrite</h3><p>Each existing service keeps its code and joins through single sign-on and shared APIs.</p></div>
     <div class="card"><span class="p-ic">${icon('history', 16)}</span><h3>One patient, one record</h3><p>A scan, a consult and a refill all land in the same history.</p></div>
     <div class="card"><span class="p-ic">${icon('rupee', 16)}</span><h3>One ledger</h3><p>Cash or UPI, every payment is one entry, split by rule, visible to each role.</p></div>
     <div class="card"><span class="p-ic">${icon('wifi', 16)}</span><h3>Made for weak networks</h3><p>The agent app works offline and syncs later; video falls back to audio.</p></div>
@@ -1234,9 +1222,9 @@ mark.msk{background:#0C1A17;color:#fff;border-radius:5px;padding:1px 6px;font-si
     <div class="card phase"><span class="ph-n">Phase 1</span><h3>The consult loop</h3>
       <ul>${li('Single sign-on and the role hierarchy')}${li('HNI admin: NGO and doctor onboarding')}${li('NGO console with live agent map')}${li('Agent app: register, connect, cash log')}${li('Doctor console: queue, video, scribe, multilingual prescription')}${li('Patient app: records, direct booking with UPI')}${li('Consult recording to Backblaze')}${li('Share ledger, first version')}</ul></div>
     <div class="card phase"><span class="ph-n">Phase 2</span><h3>Services and money</h3>
-      <ul>${li('Scan Hub: SkinIQ, vitals, history scan')}${li('Medicine and lab orders with partners')}${li('NGO wallet, settlements and payouts')}${li('Family Care Plan and renewals')}${li('WhatsApp delivery of prescriptions')}${li('Name-masking pipeline and training bucket')}</ul></div>
+      <ul>${li('Scan Hub: skin and hair, vitals, history scan')}${li('Medicine and lab orders with partners')}${li('NGO wallet, settlements and payouts')}${li('Family Care Plan and renewals')}${li('WhatsApp delivery of prescriptions')}${li('Name-masking pipeline and training bucket')}</ul></div>
     <div class="card phase"><span class="ph-n">Phase 3</span><h3>Growth</h3>
-      <ul>${li('InstaFit and InstaWell programmes')}${li('Products recommended and sold after scans')}${li('CSR sponsor portal and impact reports')}${li('More GPU capacity for scribe and scans')}${li('Deeper analytics per district and service')}</ul></div>
+      <ul>${li('Fitness and wellness programmes')}${li('Products recommended and sold after scans')}${li('CSR sponsor portal and impact reports')}${li('More GPU capacity for scribe and scans')}${li('Deeper analytics per district and service')}</ul></div>
   </div>
 </section>`;
     },
@@ -1779,7 +1767,7 @@ mark.msk{background:#0C1A17;color:#fff;border-radius:5px;padding:1px 6px;font-si
     <div class="kpi-l" style="margin-bottom:10px">History · every module, one record</div>
     <div class="tl" style="font-size:13px">
       <div class="tl-i" style="--tc:#1670C9"><time>12 NOV 2026</time><b>Video consult · Dr. Farah Khan</b><span>Anaemia follow-up, iron continued</span></div>
-      <div class="tl-i" style="--tc:#C2417A"><time>28 OCT 2026</time><b>Skin scan · SkinIQ</b><span>Score 72, mild pigmentation</span></div>
+      <div class="tl-i" style="--tc:#C2417A"><time>28 OCT 2026</time><b>Skin scan</b><span>Score 72, mild pigmentation</span></div>
       <div class="tl-i" style="--tc:#0B6B58"><time>02 OCT 2026</time><b>Lab report, scanned by agent</b><span>Haemoglobin 10.2 g/dL</span></div>
       <div class="tl-i" style="--tc:#C96A0A"><time>14 SEP 2026</time><b>Old prescription digitised</b><span>History scan, 3 pages</span></div>
     </div>
@@ -1875,7 +1863,7 @@ mark.msk{background:#0C1A17;color:#fff;border-radius:5px;padding:1px 6px;font-si
 </svg></div>
 <div class="p-card">
   <div class="score"><svg width="52" height="52" viewBox="0 0 52 52"><circle cx="26" cy="26" r="22" fill="none" stroke="#F6D9E6" stroke-width="6"/><circle cx="26" cy="26" r="22" fill="none" stroke="#C2417A" stroke-width="6" stroke-linecap="round" stroke-dasharray="99.5 138.2" transform="rotate(-90 26 26)"/><text x="26" y="31" text-anchor="middle" font-size="15" font-weight="800" fill="#0C1A17" font-family="inherit">72</text></svg>
-    <div><b style="font-size:13px;display:block">Skin score: Good</b><small class="muted" style="font-size:10.5px">SkinIQ · screening only</small></div></div>
+    <div><b style="font-size:13px;display:block">Skin score: Good</b><small class="muted" style="font-size:10.5px">Skin scan · screening only</small></div></div>
   <div style="margin-top:8px">${mbar('Hydration', 64, 'Fair')}${mbar('Pigmentation', 41, 'Mild')}${mbar('Acne', 22, 'Low')}${mbar('Dark circles', 55, 'Some')}</div>
 </div>
 <div class="p-btn">Talk to a skin doctor · ₹299</div>
@@ -1925,7 +1913,7 @@ mark.msk{background:#0C1A17;color:#fff;border-radius:5px;padding:1px 6px;font-si
       <div class="row">${icon('pill', 16)}<span><b style="color:var(--ink)">Medicine refills</b> · reminder, one tap, agent delivers</span></div>
       <div class="row">${icon('activity', 16)}<span><b style="color:var(--ink)">Chronic-care programmes</b> · diabetes, BP, mother and child</span></div>
       <div class="row">${icon('scanface', 16)}<span><b style="color:var(--ink)">Monthly scans</b> · track skin, hair and vitals over time</span></div>
-      <div class="row">${icon('dumbbell', 16)}<span><b style="color:var(--ink)">InstaFit and InstaWell plans</b> · low-priced habits that stick</span></div>
+      <div class="row">${icon('dumbbell', 16)}<span><b style="color:var(--ink)">Fitness and wellness plans</b> · low-priced habits that stick</span></div>
     </div></div>
 </div>`;
     },
